@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Leads · Nakshatra Homes Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ec;--ink:#2f2116;--mute:#6e5c4b;--beige:#efe3d0;--beige2:#e4d2b6;--wood:#8a5a34;--woodd:#4d3220;--line:#e3d4bd;--card:#fffaf2;--ok:#2f7d46}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Poppins,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.logo{display:flex;align-items:center;gap:10px;font:600 17px Cinzel,serif;letter-spacing:.06em;color:var(--ink)}
+.logo svg{width:30px;height:30px;color:var(--wood)}
+.ico{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:8px;background:var(--wood);color:#fff;padding:9px 16px;font-weight:500;cursor:pointer;min-height:40px}
+.btn:hover{background:var(--woodd)}.btn.ghost{background:#fff;color:var(--wood);border:1px solid var(--line)}.btn.ghost:hover{background:var(--beige)}
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:20px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;width:min(380px,100%);box-shadow:0 18px 40px rgba(60,40,25,.12)}
+.lcard h1{font:600 20px Poppins,sans-serif;margin:22px 0 4px}.lcard p{color:var(--mute);margin:0 0 18px;font-size:13px}
+.lcard input{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-bottom:12px;background:#fff;font-size:16px}
+.lcard .btn{width:100%;justify-content:center}
+.err{color:#b3372b;font-size:13px;min-height:20px;margin-top:8px}
+/* app */
+header{position:sticky;top:0;z-index:5;background:var(--beige2);box-shadow:0 1px 0 #d4bf9e}
+.bar{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .sp{flex:1}.bar small{color:var(--mute)}
+main{max-width:1280px;margin:0 auto;padding:20px}
+h2{font:600 22px Poppins,sans-serif;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat small{color:var(--mute);font-size:12px;display:block}.stat b{font-size:26px;font-weight:600}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters input,.filters select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;min-height:40px}
+.filters input[type=search]{flex:1;min-width:200px}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--beige);text-align:left;font-weight:600;font-size:12.5px;padding:10px 12px;position:sticky;top:0;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;font-size:13.5px}
+tr:hover td{background:#fffcf6}
+td .sub{display:block;color:var(--mute);font-size:12px}
+.tag{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;background:var(--beige);white-space:nowrap}
+.tag.Chatbot{background:#e3efe6;color:#245c34}
+select.st{border:1px solid var(--line);border-radius:6px;padding:5px 6px;background:#fff;font-size:12.5px}
+select.st[data-v="New"]{background:#fff4d9}select.st[data-v="Booked"]{background:#dff0e3}select.st[data-v="Not interested"]{background:#f3e3e0}
+.acts{display:flex;gap:6px}.acts a{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);color:var(--wood);text-decoration:none}
+.acts a.wa{color:#1f9d4c}.acts a:hover{background:var(--beige)}.acts svg{width:17px;height:17px}
+.note{width:100%;min-width:140px;border:1px solid transparent;border-radius:6px;padding:4px 6px;background:none;font-size:12.5px;resize:vertical}
+.note:hover,.note:focus{border-color:var(--line);background:#fff}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.setup{background:#fff4d9;border:1px solid #e8cf8f;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:first-child{grid-column:1/-1}}
+@media(max-width:700px){
+ thead{display:none}table,tbody,tr,td{display:block}
+ tr{border-top:1px solid var(--line);padding:12px}td{border:0;padding:3px 0}
+ td[data-l]:before{content:attr(data-l);display:inline-block;width:76px;color:var(--mute);font-size:12px}
+ .tbl{border-radius:12px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="house" viewBox="0 0 48 48"><path class="ico" d="M4 22 24 6l20 16M9 18v24h10V30h10v12h10V18" stroke-width="2.4"/><path class="ico" d="M14 22 24 14l10 8" stroke-width="2"/></symbol></svg>
+
+<section class="login" id="login">
+ <form class="lcard" id="lform">
+  <div class="logo"><svg viewBox="0 0 48 48"><use href="#house"/></svg>NAKSHATRA HOMES</div>
+  <h1>Admin portal</h1><p>Sign in to see and manage every enquiry from the website and chatbot.</p>
+  <input type="password" id="pw" placeholder="Admin password" aria-label="Admin password" autocomplete="current-password" required>
+  <button class="btn" type="submit">Sign in</button>
+  <div class="err" id="lerr" role="alert"></div>
+ </form>
+</section>
+
+<div id="app" hidden>
+ <header><div class="bar">
+  <div class="logo"><svg viewBox="0 0 48 48"><use href="#house"/></svg>NAKSHATRA HOMES</div><small>Leads</small>
+  <span class="sp"></span>
+  <small id="upd"></small>
+  <button class="btn ghost" id="refresh">↻ Refresh</button>
+  <button class="btn ghost" id="csv">⇩ Export CSV</button>
+  <button class="btn ghost" id="sheet" hidden>Open Sheet</button>
+  <button class="btn" id="out">Sign out</button>
+ </div></header>
+ <main>
+  <div class="setup" id="setup" hidden></div>
+  <div class="stats">
+   <div class="stat"><small>Total leads</small><b id="sTot">0</b></div>
+   <div class="stat"><small>New (not contacted)</small><b id="sNew">0</b></div>
+   <div class="stat"><small>Today</small><b id="sDay">0</b></div>
+   <div class="stat"><small>Last 7 days</small><b id="sWk">0</b></div>
+   <div class="stat"><small>Site visits booked</small><b id="sVis">0</b></div>
+  </div>
+  <div class="filters">
+   <input type="search" id="q" placeholder="Search name, phone, email, interest…" aria-label="Search leads">
+   <select id="fSrc" aria-label="Filter by source"><option value="">All sources</option></select>
+   <select id="fSt" aria-label="Filter by status"><option value="">All statuses</option></select>
+   <select id="fDays" aria-label="Filter by date"><option value="">All time</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+  </div>
+  <div class="tbl"><table>
+   <thead><tr><th>Received</th><th>Lead</th><th>Source</th><th>Interest</th><th>Status</th><th>Notes</th><th>Contact</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table><div class="empty" id="empty" hidden>No leads match these filters yet.</div></div>
+ </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const LEAD_API = 'https://script.google.com/macros/s/AKfycbx3CwRDgCuE_XXLVgIWmCIouHTAisR68kPe14FwgBJYtnbMt8coiZ9fvYQKEJkqfAq5/exec';          // same Apps Script web-app URL as chat.js
+const SHEET_URL = '';         // optional: link to the Google Sheet
+const $ = id => document.getElementById(id);
+let key = sessionStorage.getItem('nh_key') || '', leads = [], statuses = ['New','Contacted','Site visit booked','Negotiation','Booked','Not interested'];
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 2200); };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api = params => fetch(LEAD_API + '?' + new URLSearchParams(Object.assign({ key }, params)), { redirect: 'follow' }).then(r => r.json());
+const digits = p => String(p).replace(/\D/g, '');
+const fmt = iso => { const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+
+async function load(first) {
+  if (!LEAD_API) { demo(); return; }
+  try {
+    const r = await api({});
+    if (!r.ok) { if (first) { $('lerr').textContent = 'Wrong password.'; key = ''; sessionStorage.removeItem('nh_key'); } else signOut(); return; }
+    leads = r.leads; statuses = r.statuses || statuses; showApp(); render();
+    $('upd').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { (first ? $('lerr') : $('upd')).textContent = 'Could not reach the lead sheet. Check the Apps Script URL.'; }
+}
+function demo() {
+  showApp();
+  $('setup').hidden = false;
+  $('setup').innerHTML = '<b>Setup pending:</b> the Google Sheet is not connected yet, so this portal shows sample rows. Deploy the Apps Script, then paste its web-app URL into <code>LEAD_API</code> in admin.html and chat.js. Leads sent from this browser are listed below too.';
+  let local = []; try { local = JSON.parse(localStorage.getItem('nh_leads') || '[]'); } catch (e) {}
+  const now = Date.now();
+  leads = local.reverse().map((d, i) => Object.assign({ row: 1000 + i, status: 'New', notes: '' }, d))
+    .concat([
+      { row: 2, time: new Date(now - 36e5).toISOString(), name: 'Sample: Rahul Verma', phone: '+91 98XXXXXX01', email: '', source: 'Chatbot', interest: 'Site visit', message: 'Preferred time: This weekend', status: 'New', notes: '' },
+      { row: 3, time: new Date(now - 864e5 * 2).toISOString(), name: 'Sample: Priya Singh', phone: '+91 98XXXXXX02', email: 'priya@example.com', source: 'Website: enquiry popup', interest: 'Price sheet for 3 BHK (front unit)', message: '', status: 'Contacted', notes: 'Call back Monday' }
+    ]);
+  render();
+}
+function showApp() { $('login').hidden = true; $('app').hidden = false; if (SHEET_URL) { $('sheet').hidden = false; $('sheet').onclick = () => open(SHEET_URL, '_blank', 'noopener'); } }
+
+function filtered() {
+  const q = $('q').value.toLowerCase().trim(), src = $('fSrc').value, st = $('fSt').value, days = +$('fDays').value;
+  const cut = days === 1 ? new Date().setHours(0, 0, 0, 0) : days ? Date.now() - days * 864e5 : 0;
+  return leads.filter(l => (!q || [l.name, l.phone, l.email, l.interest, l.message, l.notes].join(' ').toLowerCase().includes(q))
+    && (!src || l.source === src) && (!st || l.status === st) && (!cut || new Date(l.time) >= cut));
+}
+function render() {
+  const t0 = new Date().setHours(0, 0, 0, 0), w0 = Date.now() - 7 * 864e5;
+  $('sTot').textContent = leads.length;
+  $('sNew').textContent = leads.filter(l => l.status === 'New').length;
+  $('sDay').textContent = leads.filter(l => new Date(l.time) >= t0).length;
+  $('sWk').textContent = leads.filter(l => new Date(l.time) >= w0).length;
+  $('sVis').textContent = leads.filter(l => l.status === 'Site visit booked').length;
+  const keep = (sel, vals, label) => { const v = sel.value; sel.innerHTML = `<option value="">${label}</option>` + vals.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join(''); };
+  keep($('fSrc'), [...new Set(leads.map(l => l.source).filter(Boolean))], 'All sources');
+  keep($('fSt'), statuses, 'All statuses');
+  const list = filtered();
+  $('empty').hidden = list.length > 0;
+  $('rows').innerHTML = list.map(l => {
+    const d = digits(l.phone), wa = 'https://wa.me/' + (d.length === 10 ? '91' + d : d) + '?text=' + encodeURIComponent(`Hi ${String(l.name).split(' ')[0]}, this is Nakshatra Homes. Thank you for your enquiry about ${l.interest || 'our 3 BHK homes'}.`);
+    return `<tr>
+    <td data-l="Received">${fmt(l.time)}</td>
+    <td data-l="Lead"><b>${esc(l.name)}</b><span class="sub">${esc(l.phone)}${l.email ? ' · ' + esc(l.email) : ''}</span></td>
+    <td data-l="Source"><span class="tag ${l.source === 'Chatbot' ? 'Chatbot' : ''}">${esc(l.source || '—')}</span></td>
+    <td data-l="Interest">${esc(l.interest || '—')}${l.message ? `<span class="sub">${esc(l.message)}</span>` : ''}</td>
+    <td data-l="Status"><select class="st" data-row="${l.row}" data-v="${esc(l.status)}" aria-label="Status for ${esc(l.name)}">${statuses.map(s => `<option${s === l.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td>
+    <td data-l="Notes"><textarea class="note" rows="1" data-row="${l.row}" placeholder="Add note" aria-label="Notes for ${esc(l.name)}">${esc(l.notes)}</textarea></td>
+    <td data-l="Contact"><div class="acts"><a class="wa" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(l.name)}"><svg viewBox="0 0 24 24" class="ico"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a><a href="tel:${d.length === 10 ? '+91' + d : '+' + d}" aria-label="Call ${esc(l.name)}"><svg viewBox="0 0 24 24" class="ico"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a></div></td>
+    </tr>`; }).join('');
+}
+async function update(row, patch) {
+  const l = leads.find(x => x.row === row); if (l) Object.assign(l, patch);
+  render();
+  if (!LEAD_API || row >= 1000) return toast('Saved in preview only');
+  try { const r = await api(Object.assign({ action: 'update', row }, patch)); toast(r.ok ? 'Saved' : 'Could not save'); } catch (e) { toast('Could not save'); }
+}
+$('rows').addEventListener('change', e => {
+  if (e.target.classList.contains('st')) update(+e.target.dataset.row, { status: e.target.value });
+  if (e.target.classList.contains('note')) update(+e.target.dataset.row, { notes: e.target.value });
+});
+['q', 'fSrc', 'fSt', 'fDays'].forEach(id => $(id).addEventListener('input', render));
+$('refresh').onclick = () => load(false);
+$('csv').onclick = () => {
+  const cols = ['time', 'name', 'phone', 'email', 'source', 'interest', 'message', 'status', 'notes'];
+  const csv = [cols.join(',')].concat(filtered().map(l => cols.map(c => '"' + String(l[c] == null ? '' : l[c]).replace(/"/g, '""') + '"').join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+  a.download = 'nakshatra-leads-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+};
+function signOut() { key = ''; sessionStorage.removeItem('nh_key'); $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; }
+$('out').onclick = signOut;
+$('lform').onsubmit = e => { e.preventDefault(); key = $('pw').value; sessionStorage.setItem('nh_key', key); $('lerr').textContent = ''; load(true); };
+if (key) load(true);
+setInterval(() => { if (!$('app').hidden && LEAD_API && !document.hidden) load(false); }, 60000);
+})();
+</script>
+</body>
+</html>

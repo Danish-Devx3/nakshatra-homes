@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nakshatra Homes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, premium real-estate brochure, warm and inviting
+   IDEA: printed project brochure turned into a scrolling site
+   PICTURE: full-bleed hero slider of the real facade + interiors
+   COLOUR and TYPE: walnut brown, bronze accent, warm ivory; Cinzel/Playfair + Poppins
+   LAYOUT: matches the client reference section by section */
+:root{color-scheme:light;--bg:#faf6f0;--ink:#2e2219;--mute:#6b5c50;--brown:#5b4334;--brown2:#7a634f;--gold:#a8763e;--gold2:#c79a62;--cream:#f3e7d8;--card:#fffdfa;--line:#e7dccd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Cinzel,"Playfair Display",Georgia,serif;font-weight:600;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);color:var(--brown)}
+.eyebrow{font-family:Cinzel,serif;color:var(--gold);font-size:15px;margin-bottom:2px}
+.rule{width:56px;height:2px;background:var(--gold);margin:14px 0 18px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,5vw,72px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;border:0;border-radius:6px;padding:12px 22px;font:500 14px Poppins,sans-serif;cursor:pointer;min-height:44px;transition:background .2s}
+.btn:hover{background:#8f612f}.btn:focus-visible,input:focus-visible,summary:focus-visible,.arrow:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#2c211a;color:#fff}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:600;line-height:1;font-size:17px;letter-spacing:.06em}
+.logo svg{width:30px;height:30px;flex:none}
+.links{display:flex;gap:22px;margin-left:auto;font-size:13.5px}
+.links a:hover{color:var(--gold2)}
+.nav .btn{padding:9px 18px;min-height:38px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #6b5848;color:#fff;border-radius:6px;width:44px;height:40px;font-size:20px;cursor:pointer}
+
+/* hero slider */
+.hero{position:relative;height:clamp(560px,82vh,760px);overflow:hidden;background:#2c211a}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide picture{display:block;height:100%}
+.slide.facade img{object-position:70% 60%}
+@media(max-width:600px){.slide.facade img{object-position:center 78%}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(250,244,236,.94) 0%,rgba(250,244,236,.78) 32%,rgba(250,244,236,0) 58%)}
+.hero-copy{position:absolute;z-index:2;inset:0;pointer-events:none;display:flex;align-items:center}
+.hero-copy .wrap{width:100%}
+.hero-box{max-width:420px;pointer-events:auto}
+.hero h1{font-size:clamp(34px,4.6vw,54px);color:var(--brown)}
+.hero p{color:#4a3a2e;margin:16px 0 22px;max-width:340px}
+.form{background:rgba(255,253,250,.96);border-radius:10px;padding:20px 22px;box-shadow:0 10px 30px rgba(60,40,25,.15);max-width:360px}
+.form h3{font-family:"Playfair Display",serif;font-size:22px;color:var(--ink);margin-bottom:12px}
+.field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:0 12px;margin-bottom:10px;background:#fff}
+.field svg{width:15px;flex:none;color:var(--mute)}
+.field input{border:0;outline:0;font:16px Poppins,sans-serif;padding:11px 0;width:100%;background:none;color:var(--ink)}
+.form .btn{width:100%;justify-content:center}
+.ok{display:none;color:#2f6b3a;font-size:13.5px;margin-top:8px}
+.arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(44,33,26,.55);color:#fff;font-size:20px;cursor:pointer}
+.arrow:hover{background:var(--gold)}
+.prev{right:76px;top:auto;bottom:28px;transform:none}.next{right:22px;top:auto;bottom:28px;transform:none}
+.dots{position:absolute;z-index:3;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:10px;border:0;background:rgba(255,255,255,.6);cursor:pointer;padding:0;transition:width .3s}
+.dots button.on{width:28px;background:var(--gold)}
+.cap{position:absolute;z-index:3;right:22px;top:22px;background:rgba(44,33,26,.6);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:20px}
+
+.strip{background:var(--cream);padding:16px 0;text-align:center;font-weight:500;font-size:15px;color:var(--ink)}
+.strip span{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.strip i{width:1px;height:18px;background:var(--ink);margin:0 8px}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about p{color:#4a3a2e;max-width:470px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 22px;box-shadow:0 6px 20px rgba(80,55,35,.06)}
+.spec h3{font-family:Poppins,sans-serif;font-size:16px;font-weight:600;margin-bottom:8px}
+.spec dl{display:grid;grid-template-columns:1fr 1fr;margin:0}
+.spec dt,.spec dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.spec dt{font-weight:600}
+.feat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 18px;text-align:center;box-shadow:0 6px 20px rgba(80,55,35,.06)}
+.fcard svg{width:36px;height:36px;color:var(--gold);margin-bottom:8px}
+.fcard h4{margin:0 0 4px;font-family:"Playfair Display",serif;font-size:19px}
+.fcard p{margin:0;color:var(--mute);font-size:13.5px}
+.ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* highlights */
+.dark{background:var(--brown);color:#fff}
+.dark h2{color:#fff}.dark .eyebrow{color:#fff;opacity:.9}
+.hl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.hl img{border-radius:8px;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
+.hl ul{list-style:none;padding:0;margin:0;display:grid;gap:20px}
+.hl li{display:flex;gap:18px;align-items:flex-start}
+.hl li svg{width:30px;height:30px;flex:none;color:var(--gold2)}
+.hl b{display:block;font-weight:600;font-size:15.5px}.hl small{color:#e6d8c8;font-size:13px}
+
+/* why */
+.why ol{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.why li{display:flex;gap:16px}
+.why .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--cream);border:1px solid var(--gold2);display:grid;place-items:center;font-weight:600;font-size:14px}
+.why b{display:block}.why small{color:var(--mute);font-size:13.5px}
+.why img{border-radius:8px;width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gal button{border:0;padding:0;cursor:zoom-in;border-radius:6px;overflow:hidden;background:none}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.gal button:hover img{transform:scale(1.05)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,14,10,.92);display:none;align-items:center;justify-content:center;padding:4vw}
+.lb.on{display:flex}.lb img{max-height:86vh;border-radius:6px}
+.lb .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;font-size:22px;cursor:pointer}
+.lb .prev,.lb .next{bottom:auto;top:50%;transform:translateY(-50%)}.lb .prev{left:16px;right:auto}.lb .next{right:16px}
+
+/* floor plans */
+.fp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.fp svg{width:100%;max-width:240px;margin:auto;display:block}
+.fpbox{background:var(--cream);border-radius:8px;padding:26px}
+.fpbox h3{font-family:Poppins,sans-serif;font-size:18px;margin-bottom:8px}
+.fpbox p{color:var(--mute);font-size:13.5px;margin:0 0 16px}
+.fpbox .btn{background:var(--brown)}
+
+/* amenities */
+.amen{background:var(--brown2);color:#fff;text-align:center}
+.amen h2{color:#fff;font-size:22px;margin-bottom:26px}
+.am4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.am4>div{padding:6px 14px;border-left:1px solid rgba(255,255,255,.25)}.am4>div:first-child{border:0}
+.am4 svg{width:34px;height:34px;color:#f0dcc3}
+.am4 b{display:block;margin:6px 0 2px}.am4 small{color:#efe3d6;font-size:12.5px}
+
+.upd img{border-radius:8px;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:center 40%}
+.upd h3{font-family:"Playfair Display",serif;font-size:28px;color:var(--brown);margin:2px 0 8px}
+.upd p{color:var(--mute);margin:0 0 18px;max-width:380px}
+.upd .btn{background:var(--brown)}
+.dev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:30px;border-top:1px solid var(--line);padding-top:36px;margin-top:40px}
+.dev h3{font-family:Cinzel,serif;color:var(--brown);font-size:20px;margin-bottom:6px}
+.dev p{color:#4a3a2e;margin:0;font-size:14px;max-width:460px}
+.biglogo{display:flex;align-items:center;gap:16px;justify-content:center;border-left:1px solid var(--line);font-family:Cinzel,serif;font-size:clamp(24px,3vw,34px);line-height:1.05;color:var(--brown)}
+.biglogo svg{width:72px;height:72px;color:var(--gold2)}
+
+.loc{background:var(--brown2);color:#fff}
+.loc3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.8fr);gap:30px;align-items:center}
+.loc h2{color:#fff;font-size:24px;margin-bottom:10px}.loc p{color:#efe3d6;font-size:13.5px;margin:0}
+.map{background:#f5efe6;border-radius:8px;overflow:hidden}.map svg{width:100%;height:auto;display:block}
+.loc ul{margin:0;padding-left:18px;font-size:14px;line-height:2}
+
+.site{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.6fr) minmax(0,.7fr);gap:28px;align-items:center}
+.site h2{font-size:26px}
+.site svg{width:100%;height:auto}
+.req{border:1.5px dashed var(--gold2);border-radius:8px;background:var(--cream);padding:24px;text-align:center;font-size:13.5px}
+.req svg{width:34px;height:34px;color:var(--brown);margin:0 auto 6px}
+
+.faq h2{font-size:26px;margin-bottom:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-bottom:8px}
+summary{cursor:pointer;list-style:none;padding:12px 18px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"⌄";transition:transform .2s}details[open] summary::after{transform:rotate(180deg)}
+details p{margin:0;padding:0 18px 14px;color:var(--mute);font-size:14px}
+
+footer{background:#2c211a;color:#e9dccd;padding:34px 0}
+.foot{display:grid;grid-template-columns:auto 1fr 1.4fr auto;gap:34px;align-items:center}
+.foot>div+div{border-left:1px solid #4a3a2e;padding-left:30px}
+.foot .logo{flex-direction:column;text-align:center;font-size:17px}.foot .logo svg{width:44px;height:44px;color:var(--gold2)}
+.foot h5{margin:0 0 8px;font-size:14px;color:#fff;font-weight:500}
+.foot p{margin:4px 0;font-size:13px}
+.ql{display:grid;grid-template-columns:repeat(3,auto);gap:2px 24px;font-size:13px;justify-content:start}
+.ql a::before{content:"› ";color:var(--gold2)}.ql a:hover{color:var(--gold2)}
+.copy{text-align:center;font-size:12px;color:#9c8a7a;margin-top:22px}
+
+.mute{color:var(--mute);font-size:14px}
+/* price */
+.ptable table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ptable th{background:var(--brown);color:#fff;text-align:left;font-weight:500;font-size:14px;padding:12px 16px}
+.ptable td{padding:14px 16px;border-top:1px solid var(--line);font-size:14.5px}
+.ptable td:first-child{font-weight:600}.ptable .btn{padding:9px 18px;min-height:40px}
+/* floor plan */
+.fp{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.fpimg{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;cursor:zoom-in;position:relative}
+.fpimg img{width:100%;max-height:620px;object-fit:contain}
+.fpimg span{position:absolute;right:16px;bottom:16px;background:rgba(44,33,26,.75);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:20px}
+.rooms{margin:0 0 18px;padding-left:18px;font-size:14px;line-height:1.9}
+/* terrace */
+.terrace{background:var(--cream)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+.tpic{position:relative}.tpic svg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 12px 30px rgba(60,40,25,.18)}
+.tpic small,.spwrap small{position:absolute;left:12px;top:10px;background:rgba(255,255,255,.85);font-size:12px;padding:3px 10px;border-radius:12px;color:var(--mute)}
+.spwrap{position:relative}
+.tlist{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.tlist li{border-left:2px solid var(--gold);padding-left:14px}.tlist b{display:block}.tlist span{color:var(--mute);font-size:14px}
+/* emi */
+.emigrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.rng{display:block;margin-bottom:18px;font-weight:500;font-size:14px}
+.rng output{float:right;color:var(--gold);font-weight:600}
+.rng input{width:100%;accent-color:var(--gold);height:30px}
+.emires{background:var(--brown);color:#fff;border-radius:10px;padding:28px;text-align:center}
+.emires strong{display:block;font-family:"Playfair Display",serif;font-size:clamp(32px,4vw,44px);margin:4px 0 12px;white-space:nowrap}
+.emisub{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}.emisub b{display:block;font-size:15px;white-space:nowrap}
+.emires .mute{color:#e6d8c8;font-size:12px}
+/* cta */
+.cta2{padding-top:0}
+.c2grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.c2{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.c2>svg{width:40px;height:40px;flex:none;color:var(--gold)}.c2>div{flex:1}
+.c2 h3{font-family:"Playfair Display",serif;font-size:20px}.c2 p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.rera{font-size:12px;color:#a8988a;margin-top:22px;border-top:1px solid #4a3a2e;padding-top:14px;line-height:1.6}
+/* sticky + modal */
+.sticky{display:none}
+.sidetab{position:fixed;right:0;top:50%;z-index:30;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:var(--gold);color:#fff;border:0;padding:16px 10px;border-radius:0 8px 8px 0;font:500 13px Poppins,sans-serif;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,14,10,.7);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--bg);border-radius:12px;overflow:hidden;max-width:620px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mside{background:var(--brown);color:#fff;padding:28px 20px;font-family:Cinzel,serif;font-size:17px;line-height:1.1}
+.mside svg{width:46px;height:46px;color:var(--gold2);display:block;margin-bottom:8px}
+.mside ul{font-family:Poppins,sans-serif;font-size:13px;line-height:2;padding-left:16px;margin:18px 0 0}
+.mmain{padding:28px 24px}.mmain h3{font-family:"Playfair Display",serif;font-size:24px}.mmain p{margin:4px 0 14px}
+.mbox .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--ink)}
+@media(max-width:960px){.tgrid,.emigrid,.c2grid{grid-template-columns:minmax(0,1fr)}.fp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .sticky{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#2c211a}
+ .sticky a,.sticky button{color:#fff;text-align:center;padding:14px 4px;font:500 14px Poppins,sans-serif;border:0;background:none;min-height:48px}
+ .sticky button{background:var(--gold)}
+ body{padding-bottom:50px}.sidetab{display:none}
+ .mbox{grid-template-columns:minmax(0,1fr)}.mside{display:none}
+ .c2{flex-wrap:wrap}
+ .stack thead{display:none}.stack,.stack tbody,.stack tr,.stack td{display:block}
+ .stack tr{padding:10px 0;border-top:1px solid var(--line)}
+ .stack td{border:0;padding:4px 16px 4px 7em}
+ .stack td::before{content:attr(data-l);float:left;width:6.4em;margin-left:-6.4em;color:var(--mute);font-weight:400}
+ .stack td:last-child{padding-left:16px}
+}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.gal img{transition:none}}
+
+@media(max-width:960px){
+ .links{display:none;position:absolute;top:64px;left:0;right:0;background:#2c211a;flex-direction:column;padding:12px 20px 20px;gap:14px}
+ .links.open{display:flex}.burger{display:block}.nav>.btn{display:none}
+ .two,.hl,.fp,.loc3,.site,.dev{grid-template-columns:minmax(0,1fr)}
+ .fp>svg{max-width:200px}.biglogo{border:0;justify-content:flex-start}
+ .foot{grid-template-columns:1fr 1fr}.foot>div+div{border:0;padding:0}
+ .am4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.am4>div:nth-child(3){border:0}
+}
+@media(max-width:600px){
+ .hero{height:auto}
+ .hero::after{display:none}
+ .slides{height:360px}
+ .hero-copy{position:relative;background:var(--bg)}
+ .hero-copy .wrap{padding-top:24px;padding-bottom:28px}
+ .hero-box,.form{max-width:none}
+ .prev,.next{top:300px;bottom:auto}.dots{top:334px;bottom:auto}
+ .strip em{display:block;font-style:normal;font-size:13.5px;color:var(--mute);font-weight:400}
+ .strip{padding:14px 16px}
+ .feat3{gap:10px;margin-top:28px}
+ .fcard{display:grid;grid-template-columns:44px 1fr;column-gap:14px;text-align:left;padding:16px;align-items:center}
+ .fcard svg{grid-row:span 2;margin:0;width:32px;height:32px}
+ .fcard h4{font-size:17px;margin:0}
+ .gal button:first-child{grid-column:span 2}
+ .gal button:first-child img{aspect-ratio:16/9}
+ .am4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+ .am4>div{padding:0 6px}
+ .c2{display:grid;grid-template-columns:40px 1fr;gap:6px 14px;padding:18px}
+ .c2 .btn{grid-column:1/-1;justify-content:center;margin-top:8px}
+ .c2 h3{font-size:19px}
+ .hl ul{gap:16px}
+ .why img{margin-top:8px}
+ .upd h3{font-size:24px}
+ .biglogo{font-size:24px}.biglogo svg{width:54px;height:54px}
+ .dev{margin-top:28px;padding-top:24px}
+ .emires{padding:22px}
+ h2{font-size:26px}
+ .band{padding:36px 0}
+ .feat3{grid-template-columns:minmax(0,1fr)}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .am4>div{border:0!important}
+ .foot{grid-template-columns:1fr}.ql{grid-template-columns:repeat(2,auto)}
+ .strip i{display:none}
+}
+
+/* ===== BEIGE + WOOD THEME ===== */
+@media(max-width:600px){.dots{left:16px;transform:none;gap:6px}.dots button{width:8px;height:8px}.dots button.on{width:20px}}
+:root{--bg:#faf5ec;--ink:#2f2116;--mute:#6e5c4b;--beige:#efe3d0;--beige2:#e4d2b6;--wood:#8a5a34;--wood2:#a9784a;--woodd:#4d3220;--brown:#6b4426;--gold:#8a5a34;--gold2:#b98a5c;--cream:#f1e6d4;--line:#e3d4bd}
+.woodtex{background-color:var(--wood);background-image:linear-gradient(180deg,#8f5e37,#7d502e)}
+header{background:var(--beige2);color:var(--ink);box-shadow:0 1px 0 #d4bf9e}
+header .logo svg{color:var(--wood)!important}
+.links a{position:relative;padding:6px 0}.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--wood);transform:scaleX(0);transition:transform .25s}.links a:hover{color:var(--wood)}.links a:hover::after{transform:none}
+.burger{border-color:#c4aa86;color:var(--ink)}
+.btn{background:var(--wood);color:#fff}.btn:hover{background:var(--woodd)}
+.eyebrow{color:var(--wood2)}
+.rng output{color:var(--wood)}
+.dark{color:#fff}.dark h2{color:#fff}.dark .eyebrow{color:#f2dfc4;opacity:1}
+.hl small{color:#f1e2cf}.hl li svg{color:#f2d3a8}
+.amen{background:var(--beige2);color:var(--ink)}.amen h2{color:var(--brown)}
+.am4>div{border-left-color:rgba(77,50,32,.18)}.am4 svg{color:var(--wood)}.am4 small{color:var(--mute)}
+.loc{background:var(--beige);color:var(--ink)}.loc h2{color:var(--brown)}.loc p{color:var(--mute)}
+.ptable th{background:var(--wood)}
+.fpbox .btn,.upd .btn{background:var(--wood)}
+.fpbox,.terrace{background:var(--beige)}
+.emires{color:#fff}.emires .mute{color:#f1e2cf}
+.mside{background:var(--wood)}
+footer{color:#f1e4d2}
+.foot>div+div{border-left-color:#6b4a30}
+.rera{border-top-color:#6b4a30;color:#d9c4a8}.copy{color:#c7b093}
+.sidetab{background:var(--wood)}
+.why .n{background:var(--beige2);border-color:var(--wood2)}
+.spec,.fcard,.c2,details{background:#fffaf2}
+/* terrace photos */
+.tgal{display:grid;grid-template-columns:1.15fr 1.15fr 1fr;grid-template-rows:auto auto;gap:14px}
+.tph{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#ddd;box-shadow:0 10px 26px rgba(77,50,32,.18)}
+.tph.big{grid-row:span 2}
+.tph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tph:hover img{transform:scale(1.04)}
+.tph span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;text-align:left;font-size:12.5px;background:linear-gradient(transparent,rgba(30,18,10,.78))}
+.tph b{display:block;font-family:"Playfair Display",serif;font-size:17px;font-weight:600}
+.tgal{grid-template-rows:260px 260px}
+@media(max-width:960px){.tgal{grid-template-columns:1fr 1fr;grid-template-rows:none}.tgal .big{aspect-ratio:3/4;grid-row:auto}.tgal .tph:not(.big){aspect-ratio:4/3}}
+@media(max-width:600px){
+ .links{background:var(--beige2)}
+ .sticky{background:var(--beige2);box-shadow:0 -1px 0 #d4bf9e}.sticky a{color:var(--ink)}.sticky button{background:var(--wood);color:#fff}
+ .tgal{gap:8px}.tph b{font-size:15px}.tph span{padding:20px 10px 8px;font-size:11.5px}
+}
+@media(max-width:960px){.links{background:var(--beige2)}}
+
+/* hero: no wash over photo, copy sits in a card */
+.hero::after{display:none}
+.hero-box{background:rgba(250,245,236,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:26px 26px 22px;border-radius:14px;box-shadow:0 18px 40px rgba(40,25,12,.25);max-width:400px}
+.hero-box p{margin:12px 0 16px}.hero .form{background:none;box-shadow:none;padding:0;max-width:none}.hero .form h3{display:none}
+.slide img{image-rendering:auto}
+/* coverflow gallery */
+.cf{background:#1d150f;color:#f3e6d3;text-align:center;overflow:hidden;padding-bottom:clamp(40px,5vw,70px)}
+.cfe{letter-spacing:.4em;color:#c9a46a;font-size:13px;margin-bottom:10px}
+.cf h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(38px,5.2vw,68px);color:#f6ecdd;line-height:1.05}
+.cf h2 em{color:#dcbd7e}
+.cf .sub{color:#bba890;font-weight:300;margin:14px auto 0;max-width:620px;font-size:clamp(14px,1.3vw,17px)}
+.stage{--cw:min(50vw,700px);position:relative;height:calc(var(--cw)*.5625 + 120px);margin-top:clamp(24px,3vw,44px);perspective:1800px;touch-action:pan-y;user-select:none}
+.card{position:absolute;left:50%;top:50%;width:var(--cw);background:#efe5d4;border:0;padding:clamp(8px,1vw,16px) clamp(8px,1vw,16px) 0;box-shadow:0 30px 70px rgba(0,0,0,.55);transition:transform .7s cubic-bezier(.2,.75,.2,1),filter .7s,opacity .5s;cursor:pointer;font:inherit}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
+.card .tag{position:absolute;left:clamp(16px,2vw,30px);top:clamp(16px,2vw,30px);background:rgba(28,19,12,.85);color:#dcbd7e;font-size:11px;letter-spacing:.28em;padding:8px 14px;opacity:0;transition:opacity .4s}
+.card .ttl{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(17px,2vw,28px);color:#3a281a;padding:clamp(6px,.8vw,12px) 0 clamp(10px,1vw,16px)}
+.card .view{position:absolute;right:9%;top:52%;width:clamp(64px,7.5vw,110px);aspect-ratio:1;border-radius:50%;background:#dcc684;color:#24180f;display:grid;place-items:center;font-size:12px;letter-spacing:.3em;opacity:0;transform:scale(.7);transition:.4s}
+.card.on .view,.card.on .tag{opacity:1;transform:none}
+.cfa{position:absolute;z-index:20;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;width:44px;height:64px;padding:8px}
+.cfa svg{width:100%;height:100%;fill:none;stroke:#c9a46a;stroke-width:1.5}.cfa.l{left:2vw}.cfa.r{right:2vw}
+.swipe{display:none}
+.tph i{font-style:normal;display:block}
+@media(max-width:600px){
+ .hero-box{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:0;max-width:none}
+ .hero .form{background:#fffaf2;padding:18px;border-radius:10px;box-shadow:0 8px 24px rgba(60,40,25,.12)}
+ .stage{--cw:80vw;height:calc(80vw*.5625 + 80px)}
+ .cfa{width:34px;height:50px}.cfa.l{left:0}.cfa.r{right:0}
+ .card .view{width:56px;font-size:10px}.card .tag{font-size:9.5px;padding:5px 9px}
+ /* terrace: big swipe cards */
+ .tgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+ .tgal::-webkit-scrollbar{display:none}
+ .tph,.tgal .big,.tgal .tph:not(.big){flex:0 0 82vw;aspect-ratio:4/5;scroll-snap-align:center;border-radius:14px}
+ .tph i{display:none}.tph span{padding:40px 16px 16px}.tph b{font-size:22px}
+ .swipe{display:block;margin:10px 0 0;font-size:13px;color:var(--wood);font-weight:500}
+}
+.links{gap:14px;font-size:13px}
+.logo span{white-space:nowrap}
+@media(max-width:1000px){.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:12px 20px 20px;gap:14px;background:var(--beige2)}.links.open{display:flex}.burger{display:block}.nav>.btn{display:none}}.links a,.nav .btn{white-space:nowrap}
+.tourbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1d150f url(img/living1.avif) center/cover;box-shadow:0 18px 44px rgba(60,40,25,.22)}
+.tourbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tourplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;color:#fff;background:linear-gradient(rgba(25,15,8,.35),rgba(25,15,8,.6));font:inherit}
+.tourplay .t360{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:2px solid #fff;font:600 24px Cinzel,serif;margin-bottom:8px;transition:transform .3s}
+.tourplay:hover .t360{transform:scale(1.08)}
+.tourplay b{font:500 clamp(20px,2.4vw,28px) "Playfair Display",serif}.tourplay small{opacity:.85;font-size:13px}
+.tour{padding:0}.tour+.about{padding-top:clamp(40px,5vw,72px)}.about+.tour{margin-top:0}
+.tourplay .tk{letter-spacing:.35em;font-size:12px;opacity:.9;margin-bottom:6px}
+.tourlink{position:absolute;right:20px;bottom:18px;z-index:2;background:rgba(25,15,8,.6);color:#fff;font-weight:500;font-size:13px;padding:8px 14px;border-radius:20px}
+.tour .tourbox{margin:0 calc(50% - 50vw);border-radius:0;aspect-ratio:auto;height:calc(100svh - 64px);min-height:480px;box-shadow:none}
+.tourplay .t360{width:120px;height:120px;font-size:30px}.tourplay b{font-size:clamp(24px,3vw,38px)}
+@media(max-width:600px){.tour .tourbox{height:calc(100svh - 64px - 50px)}}
+
+.tbu{font-style:normal;color:#9a7b5c;border-bottom:1px dashed #c9ab86}
+.idbar{background:var(--cream);border-bottom:1px solid var(--line);padding:14px 0}
+.idrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.idname{display:flex;align-items:center;gap:12px;color:var(--wood)}.idname b{display:block;font-family:Cinzel,serif;font-size:18px;color:var(--brown);letter-spacing:.05em}
+.idname small{display:flex;align-items:center;gap:4px;color:var(--mute);font-size:13px}.idname small svg{width:14px;height:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.badges li{background:#fffaf2;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3f8f4f;box-shadow:0 0 0 3px rgba(63,143,79,.18)}
+.more summary{padding:0;border:0;color:var(--wood);font-weight:500;justify-content:flex-start}.more{border:0;margin:6px 0 0}.more p{padding:8px 0 0}.more summary::after{content:"+"}
+.wlgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.wlgrid li{background:#fffaf2;border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:4px}
+.wlgrid svg{width:30px;height:30px;color:var(--wood)}.wlgrid b{font-size:14.5px}.wlgrid span{color:var(--mute);font-size:13px}
+.note{font-size:12.5px;margin:14px 0 0}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center}
+.vgrid p{margin:0 0 18px}
+.vslot{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#1d150f}
+.vslot img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid #fff;display:grid;place-items:center;color:#fff}.vplay svg{width:30px;height:30px;fill:#fff}
+.vslot small{position:absolute;left:16px;bottom:14px;color:#fff;font-size:13px;background:rgba(25,15,8,.6);padding:5px 12px;border-radius:20px}
+.spec2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.spec h3{display:flex;align-items:center;gap:8px}.spec h3 svg{width:20px;height:20px;color:var(--wood)}
+.spec dl{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.ag3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left}
+.ag{background:#fffaf2;border-radius:10px;padding:20px}.ag h3{font-family:Poppins,sans-serif;font-size:15px;color:var(--brown);margin-bottom:10px}
+.ag ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px}.ag li{display:flex;align-items:center;gap:10px}.ag svg{width:22px;height:22px;color:var(--wood);flex:none}
+.tline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.tline:before{content:"";position:absolute;left:8px;right:8px;top:8px;height:2px;background:var(--line)}
+.tline li{position:relative;padding-top:28px}.tdot{position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--wood2)}
+.tline li.done .tdot{background:var(--wood)}
+.tline small{color:var(--mute);font-size:12px}.tline b{display:block;font-size:15px}.tline p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.lnk{color:var(--wood);font-weight:500}
+.mapnote{display:block;font-size:11.5px;color:var(--mute);padding:6px 10px}
+.lmk{list-style:none;padding:0!important;margin:0;display:grid;gap:8px;line-height:1.4!important}
+.lmk li{display:flex;align-items:center;gap:10px;font-size:14px}.lmk svg{width:20px;height:20px;color:var(--wood);flex:none}.lmk span{flex:1}.lmk b{font-weight:600;color:var(--brown)}
+.tr2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.tr2 h3{font-family:Poppins,sans-serif;font-size:16px;margin-bottom:12px}
+.banks{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.banks li{border:1px dashed var(--gold2);border-radius:8px;padding:14px 10px;text-align:center;display:grid;justify-items:center;gap:2px;background:#fffaf2}
+.banks svg{width:24px;height:24px;color:var(--wood)}.banks span{font-size:13px;font-weight:500}.banks small{font-size:11.5px;color:var(--mute)}
+.appr{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.appr li{display:flex;gap:8px;align-items:center}.appr svg{width:18px;height:18px;color:#3f8f4f}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--mute);margin:0 0 10px;text-align:left}.consent input{margin-top:2px;accent-color:var(--wood)}
+.legal{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;font-size:12.5px;margin-top:16px}.legal a:hover{color:#fff}.soc{display:flex;gap:16px}
+.links a.on{color:var(--wood)}.links a.on::after{transform:none}
+@media(max-width:960px){.wlgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid,.spec2,.tr2{grid-template-columns:minmax(0,1fr)}.ag3{grid-template-columns:minmax(0,1fr)}.tline{grid-template-columns:repeat(2,minmax(0,1fr))}.tline:before{display:none}}
+@media(max-width:600px){.idname b{font-size:16px}.badges li{font-size:12px}.banks{grid-template-columns:repeat(2,minmax(0,1fr))}.tline{grid-template-columns:minmax(0,1fr)}.wlgrid li{padding:14px}}
+.pol{border:0;margin:0}.pol summary{padding:0;font-weight:400;font-size:12.5px;display:inline}.pol summary::after{content:""}.pol p{position:absolute;left:50%;transform:translateX(-50%);max-width:520px;width:90vw;background:#2f2116;color:#f1e4d2;border-radius:8px;padding:12px 16px;margin-top:8px;z-index:5;font-size:12.5px}.legal{position:relative}
+
+.more,.pol{background:none!important}
+footer .pol summary{color:#e9dcc8;background:none}
+.idname small{display:block}.idname small svg{vertical-align:-2px;margin-right:2px}
+.upd .note{display:block;width:100%}
+#spopen{cursor:zoom-in}
+@media(max-width:600px){.hero .form .btn{margin-bottom:6px}}
+</style>
+<link rel="stylesheet" href="chat.css">
+<script>window.NH_IMG_EXT="jpg"</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="house" viewBox="0 0 48 48"><path class="ico" d="M4 22 24 6l20 16M9 18v24h10V30h10v12h10V18" stroke-width="2.4"/><path class="ico" d="M14 22 24 14l10 8" stroke-width="2"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home"><svg viewBox="0 0 48 48" style="color:#d8b88a"><use href="#house"/></svg><span>NAKSHATRA HOMES</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="links" id="links">
+   <a href="#tour">360&deg; Tour</a><a href="#gallery">Gallery</a><a href="#specs">Specs</a><a href="#plans">Floor Plan</a><a href="#price">Price</a><a href="#location">Location</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn enq" href="#home">Enquire Now</a>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="slides" id="slides" tabindex="0" aria-label="Project photos">
+  <div class="slide facade"><picture><source media="(max-width:600px)" srcset="img/hero-tall.avif"><img src="img/hero-wide.avif" alt="Nakshatra Homes building at sunset"></picture></div>
+  <div class="slide"><img src="img/ts1.avif" alt="Rooftop pergola lounge with city view"></div>
+  <div class="slide"><img src="img/ts2.avif" alt="Rooftop garden with lit pergola"></div>
+  <div class="slide"><img src="img/ts3.avif" alt="Kids play zone on the terrace"></div>
+  <div class="slide"><img src="img/ts4.avif" alt="Wooden sunset deck under pergola"></div>
+  <div class="slide"><img src="img/living1.avif" alt="Living room"></div>
+  <div class="slide"><img src="img/dining.avif" alt="Dining area"></div>
+  <div class="slide"><img src="img/bed3.avif" alt="Master bedroom"></div>
+  <div class="slide"><img src="img/kitchen1.avif" alt="Modular kitchen"></div>
+ </div>
+ <div class="hero-copy">
+  <div class="wrap"><div class="hero-box">
+   <h1>A Home That Feels Like Yours</h1>
+   <p>Thoughtfully designed homes with modern architecture, elegant interiors and everyday comfort.</p>
+   <form class="form" id="enq">
+    <h3>Enquire Now</h3>
+    <label class="field"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><input id="nm" required placeholder="Your Name" aria-label="Your name"></label>
+    <label class="field"><svg viewBox="0 0 24 24" class="ico"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><input id="ph" required type="tel" inputmode="tel" pattern="[0-9+ ]{10,14}" placeholder="Your Phone Number" aria-label="Your phone number"></label>
+    <label class="consent"><input type="checkbox" required> I agree to be contacted by Nakshatra Homes by call, SMS, WhatsApp or email, even if I am on DND.</label>
+    <button class="btn" type="submit">Get a Call Back →</button>
+    <div class="ok" id="ok">Thanks! Our team will call you back shortly.</div>
+   </form>
+  </div></div>
+ </div>
+ <span class="cap" id="cap">Facade</span>
+ <button class="arrow prev" id="prev" aria-label="Previous photo">‹</button>
+ <button class="arrow next" id="next" aria-label="Next photo">›</button>
+ <div class="dots" id="dots"></div>
+</section>
+
+
+
+<section class="band about" id="about">
+ <div class="wrap">
+  <div class="two reveal">
+   <div>
+    <div class="eyebrow">ABOUT</div><h2>NAKSHATRA HOMES</h2>
+    <p style="margin-top:14px">Nakshatra Homes is a thoughtfully designed residential project that brings together modern architecture, elegant interiors and functional living spaces for today's urban families.</p>
+  <details class="more"><summary>Read more</summary><p>Each floor holds just two mirror-image 3 BHK homes around a shared lift and lobby, so every home gets light on three sides and a quiet landing. The building faces a 60 ft road, has stilt parking and a gated entry, and opens onto a landscaped rooftop with a pergola lounge, garden, kids' play zone and sunset deck.</p></details>
+    <div class="rule"></div>
+   </div>
+   <div class="spec"><h3>Project Specifications</h3>
+    <dl><dt>Project Type</dt><dd>Residential</dd><dt>Configuration</dt><dd>3 BHK</dd><dt>Units per Floor</dt><dd>2 (mirror layout)</dd><dt>Front Road</dt><dd>60 ft wide</dd><dt>Structure</dt><dd>RCC</dd><dt>Finishes</dt><dd>Premium</dd><dt>Parking</dt><dd>Available</dd><dt style="border:0">Status</dt><dd style="border:0">Enquire for details</dd></dl>
+   </div>
+  </div>
+  <div class="feat3 reveal">
+   <div class="fcard"><svg viewBox="0 0 48 48"><use href="#house"/></svg><h4>Thoughtful Design</h4><p>Modern architecture with usable, well-planned spaces</p></div>
+   <div class="fcard"><svg viewBox="0 0 24 24" class="ico"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2zM5 18v2M19 18v2"/></svg><h4>Refined Interiors</h4><p>Elegant finishes and contemporary styling</p></div>
+   <div class="fcard"><svg viewBox="0 0 24 24" class="ico"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15M5 19l8-8"/></svg><h4>Everyday Comfort</h4><p>Designed for a convenient and relaxed lifestyle</p></div>
+  </div>
+ </div>
+</section>
+<section class="band tour" id="tour">
+ <div class="wrap">
+  <div class="tourbox reveal" id="tourbox">
+   <button class="tourplay" id="tourplay" aria-label="Start 360 degree home tour"><small class="tk">WALK THROUGH</small><span class="t360">360&deg;</span><b>Start the Home Tour</b><small>Drag to look around, tap arrows to move room to room</small></button>
+  <a class="tourlink" id="tourlink" href="https://www.coohom.com/pub/tool/panorama/show?obsPlanId=3FO3ET1UJMPB&amp;locale=en_US" target="_blank" rel="noopener">Open full-screen tour (coohom.com) &#8599;</a>
+  </div>
+ </div>
+</section>
+
+<section class="band dark woodtex" id="highlights">
+ <div class="wrap">
+  <div class="eyebrow">PROJECT</div><h2 style="margin-bottom:22px">HIGHLIGHTS</h2>
+  <div class="hl reveal">
+   <img src="img/hero-wide.jpg" alt="Building elevation" loading="lazy" style="object-position:75% 50%">
+   <ul>
+    <li><svg viewBox="0 0 24 24" class="ico"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg><div><b>Modern Facade</b><small>Contemporary elevation with a premium look</small></div></li>
+    <li><svg viewBox="0 0 24 24" class="ico"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/></svg><div><b>Elegant Living Spaces</b><small>Well-planned layouts for modern families</small></div></li>
+    <li><svg viewBox="0 0 24 24" class="ico"><path d="m4 4 16 16M20 4 4 20M4 4h4M4 4v4M20 20h-4M20 20v-4"/></svg><div><b>Quality Finishes</b><small>Carefully selected materials and detailing</small></div></li>
+    <li><svg viewBox="0 0 24 24" class="ico"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4"/></svg><div><b>Functional Design</b><small>Spaces that balance style and everyday use</small></div></li>
+    <li><svg viewBox="0 0 24 24" class="ico"><path d="M3 3h18v18H3zM3 12h18M12 3v18"/></svg><div><b>Glass Balconies</b><small>Bring in light, openness and a modern feel</small></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band wl" id="connect">
+ <div class="wrap">
+  <div class="eyebrow">CONNECTIVITY</div><h2>WHY THIS LOCATION</h2><div class="rule"></div>
+  <ul class="wlgrid reveal"><li><svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM4 11h16M8 15h.01M16 15h.01M7 18l-2 3M17 18l2 3"/></svg><b>Metro station</b><span>XX km &middot; XX min</span></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/></svg><b>Expressway / highway</b><span>XX km &middot; XX min</span></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg><b>Schools</b><span>XX km &middot; XX min</span></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-4h6v4M12 7v6M9 10h6"/></svg><b>Hospital</b><span>XX km &middot; XX min</span></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Shopping &amp; mall</b><span>XX km &middot; XX min</span></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM6 10h12M9 18l-2 3M15 18l2 3"/></svg><b>Railway station</b><span>XX km &middot; XX min</span></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M2 16l20-6-2-3-7 2-5-6H6l3 7-5 1-2-2H0z"/></svg><b>Airport</b><span>XX km &middot; XX min</span></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><b>Banks &amp; ATMs</b><span>XX km &middot; XX min</span></li></ul>
+  <p class="mute note">Distances are approximate, per Google Maps, and will be updated once the site address is published.</p>
+ </div>
+</section>
+<section class="band why">
+ <div class="wrap two reveal" style="align-items:center">
+  <div>
+   <div class="eyebrow">WHY CHOOSE</div><h2>NAKSHATRA HOMES</h2><div class="rule"></div>
+   <ol>
+    <li><span class="n">01</span><div><b>Thoughtful Spaces</b><small>Smart layouts designed for comfortable living.</small></div></li>
+    <li><span class="n">02</span><div><b>Premium Interiors</b><small>Elegant, modern and long-lasting finishes.</small></div></li>
+    <li><span class="n">03</span><div><b>Everyday Convenience</b><small>A home that fits your lifestyle, today and tomorrow.</small></div></li>
+   </ol>
+  </div>
+  <img src="img/living2.jpg" alt="Living room interior" loading="lazy">
+ </div>
+</section>
+
+<section class="band" id="interiors" style="padding-top:0">
+ <div class="wrap">
+  <h2>ROOM BY ROOM</h2><div class="rule"></div>
+  <div class="gal reveal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band cf" id="gallery">
+ <div class="wrap">
+  <div class="cfe">GALLERY</div>
+  <h2>Spaces &amp; <em>Stories</em></h2>
+  <p class="sub">Warm living rooms, quiet bedrooms and a rooftop that glows at sunset. Take a look around.</p>
+ </div>
+ <div class="stage" id="stage">
+  <button class="cfa l" id="cfp" aria-label="Previous photo"><svg viewBox="0 0 24 48"><path d="M20 2 4 24l16 22"/></svg></button>
+  <button class="cfa r" id="cfn" aria-label="Next photo"><svg viewBox="0 0 24 48"><path d="m4 2 16 22L4 46"/></svg></button>
+ </div>
+</section>
+
+<section class="band vid" id="video">
+ <div class="wrap vgrid reveal">
+  <div><div class="eyebrow">WALKTHROUGH</div><h2>PROJECT FILM</h2><div class="rule"></div><p class="mute">A guided video walkthrough of the homes, lobby and rooftop is being produced. Prefer a live look today? Take the 360&deg; tour or book a virtual site visit.</p><a class="btn" href="#tour">Take the 360&deg; tour &rarr;</a></div>
+  <div class="vslot" role="img" aria-label="Walkthrough video placeholder"><img src="img/living3.jpg" alt="" loading="lazy"><span class="vplay"><svg viewBox="0 0 24 24" class="ico"><path d="M10 9l5 3-5 3z"/></svg></span><small>Walkthrough video &middot; coming soon</small></div>
+ </div>
+</section>
+<section class="band" id="specs">
+ <div class="wrap">
+  <div class="eyebrow">BUILT TO LAST</div><h2>SPECIFICATIONS</h2><div class="rule"></div>
+  <div class="spec2 reveal">
+   <div class="spec"><h3><svg viewBox="0 0 24 24" class="ico"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M12 13v8"/></svg> Project</h3><dl><dt>Configuration</dt><dd>3 BHK, 2 homes per floor (mirror layout)</dd><dt>Floors</dt><dd>G + <em class="tbu">to be updated</em></dd><dt>Structure</dt><dd>RCC framed structure</dd><dt>Lift</dt><dd>1 passenger lift (5&prime;-2&Prime; &times; 5&prime;-3&Prime;)</dd><dt>Staircase</dt><dd>1 per floor</dd><dt>Parking</dt><dd>Stilt parking</dd><dt>Front road</dt><dd>60 ft wide</dd><dt>Plot frontage</dt><dd>41&prime;-5&frac12;&Prime;</dd><dt>Power backup</dt><dd><em class="tbu">To be confirmed</em></dd><dt>Water / STP</dt><dd><em class="tbu">To be confirmed</em></dd><dt>Fire safety</dt><dd><em class="tbu">To be confirmed</em></dd><dt>Security</dt><dd>Gated entry with guard room</dd></dl></div>
+   <div class="spec"><h3><svg viewBox="0 0 24 24" class="ico"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/></svg> Inside your home</h3><dl><dt>Living &amp; dining</dt><dd>Large-format marble-look tiles, fluted wood wall panelling</dd><dt>Bedrooms</dt><dd>Wardrobe in each bedroom; floor finish <em class="tbu">to be confirmed</em></dd><dt>Kitchen</dt><dd>Modular kitchen with fridge niche; counter material <em class="tbu">to be confirmed</em></dd><dt>Toilets</dt><dd>3 bathrooms with designer fittings; brand <em class="tbu">to be confirmed</em></dd><dt>Doors &amp; windows</dt><dd><em class="tbu">To be confirmed</em></dd><dt>Electrical</dt><dd>Concealed wiring; switch brand <em class="tbu">to be confirmed</em></dd><dt>Balcony</dt><dd>Front balcony with glass railing</dd><dt>Utility</dt><dd>Washing area &amp; utility console</dd></dl><p class="mute" style="font-size:12.5px;margin:10px 0 0">Unit finishes shown as in the sample interiors. Final specifications will be shared in the brochure.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="price" style="padding-top:0">
+ <div class="wrap">
+  <h2>CONFIGURATION &amp; PRICE</h2><div class="rule"></div>
+  <div class="ptable reveal">
+   <table class="stack">
+    <thead><tr><th>Type</th><th>Layout</th><th>Carpet Area</th><th>Super Area</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+     <tr><td data-l="Type">3 BHK Apartment</td><td data-l="Layout">Front unit · Balcony facing 60 ft road</td><td data-l="Carpet Area"><em class="tbu">To be updated</em></td><td data-l="Super Area"><em class="tbu">To be updated</em></td><td data-l="Price">On request</td><td data-l=""><button class="btn enq" data-t="Price sheet for 3 BHK (front unit)">Get Price</button></td></tr>
+     <tr><td data-l="Type">3 BHK Apartment</td><td data-l="Layout">Mirror unit · Corner light</td><td data-l="Carpet Area"><em class="tbu">To be updated</em></td><td data-l="Super Area"><em class="tbu">To be updated</em></td><td data-l="Price">On request</td><td data-l=""><button class="btn enq" data-t="Price sheet for 3 BHK (mirror unit)">Get Price</button></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plans" style="padding-top:0">
+ <div class="wrap">
+  <h2>FLOOR PLAN</h2><div class="rule"></div>
+  <div class="fp reveal">
+   <button class="fpimg" id="fpopen" aria-label="Zoom floor plan"><img src="img/floorplan.jpg" alt="Typical floor plan: two 3 BHK units per floor" loading="lazy"><span>Tap to zoom</span></button>
+   <div class="fpbox">
+    <h3>Typical Floor · 2 × 3 BHK</h3>
+    <p>Two mirror-image homes per floor around a shared lift, stair and entry lobby. 41′-5½″ wide plot on a 60′ front road.</p>
+    <ul class="rooms">
+     <li><b>3</b> Bedrooms, each with a wardrobe</li>
+     <li><b>3</b> Bathrooms</li>
+     <li>Drawing-cum-dining room</li>
+     <li>Kitchen with fridge niche</li>
+     <li>Washing area &amp; utility console</li>
+     <li>Front balcony</li>
+     <li>Lift (5′-2″ × 5′-3″) &amp; staircase</li>
+    </ul>
+    <a class="btn enq" href="#home" data-t="Floor plan PDF with dimensions">Request Floor Plan →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band terrace" id="terrace">
+ <div class="wrap">
+  <div class="eyebrow">ROOFTOP</div><h2>TERRACE VIEW</h2><div class="rule"></div>
+  <div class="tgal reveal">
+   <button class="tph big" data-src="img/terrace1.jpg"><img src="img/terrace1.jpg" alt="Rooftop pergola with lawn and lounge seating at dusk" loading="lazy"><span><b>Pergola Lounge</b><i>Green lawn, creepers and city views</i></span></button>
+   <button class="tph big" data-src="img/terrace2.jpg"><img src="img/terrace2.jpg" alt="Rooftop garden with stepping-stone path and lit pergola" loading="lazy"><span><b>Rooftop Garden</b><i>Stone path, planters and warm lights</i></span></button>
+   <button class="tph" data-src="img/terrace3.jpg"><img src="img/terrace3.jpg" alt="Kids play area with swing, slide and climbing wall" loading="lazy"><span><b>Kids' Play Zone</b><i>Swing, slide and climbing wall</i></span></button>
+   <button class="tph" data-src="img/terrace4.jpg"><img src="img/terrace4.jpg" alt="Wooden deck under a pergola with glowing edge lights" loading="lazy"><span><b>Sunset Deck</b><i>Wooden deck with built-in seating</i></span></button>
+  </div>
+  <p class="swipe">Swipe to see more →</p>
+  <p class="mute" style="margin:14px 0 0;font-size:12.5px">Images are artist's impressions for representation only.</p>
+ </div>
+</section>
+
+<section class="band amen" id="amenities" style="padding:36px 0">
+ <div class="wrap">
+  <h2>AMENITIES</h2>
+  <div class="ag3 reveal"><div class="ag"><h3>Rooftop &amp; leisure</h3><ul><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15M5 19l8-8"/></svg>Pergola lounge</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15M5 19l8-8"/></svg>Rooftop garden</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4M8 22l2-8-3-3 5-3 5 3-3 3 2 8"/></svg>Kids' play zone</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Sunset deck</li></ul></div><div class="ag"><h3>Convenience</h3><ul><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 3h14v18H5zM9 9l3-3 3 3M9 15l3 3 3-3"/></svg>Passenger lift</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 11 7 6h10l2 5M3 11h18v6H3zM6 17v2M18 17v2"/></svg>Stilt parking</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M12 13v8"/></svg>Gated entry</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/></svg>60 ft front road</li></ul></div><div class="ag"><h3>Safety &amp; services</h3><ul><li><svg viewBox="0 0 24 24" class="ico"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4"/></svg>Guard room</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 7h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg>CCTV</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9"/></svg>Fire safety</li><li><svg viewBox="0 0 24 24" class="ico"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Power backup</li></ul></div></div>
+ </div>
+</section>
+
+<section class="band upd" id="progress">
+ <div class="wrap">
+  <div class="eyebrow">ON SITE</div><h2 id="updates">CONSTRUCTION UPDATES</h2><div class="rule"></div>
+  <ol class="tline reveal"><li><span class="tdot"></span><small>Month YYYY</small><b>Planning &amp; approvals</b><p>Progress photos: <em class="tbu">to be updated</em></p></li><li><span class="tdot"></span><small>Month YYYY</small><b>Foundation &amp; basement</b><p>Progress photos: <em class="tbu">to be updated</em></p></li><li><span class="tdot"></span><small>Month YYYY</small><b>Structure</b><p>Progress photos: <em class="tbu">to be updated</em></p></li><li><span class="tdot"></span><small>Month YYYY</small><b>Finishing &amp; handover</b><p>Progress photos: <em class="tbu">to be updated</em></p></li></ol>
+  <p class="mute note">Dated site photos will be posted here every month. <a class="lnk enq" href="#home" data-t="Latest construction update">Ask for the latest update &rarr;</a></p>
+  <div class="dev reveal">
+   <div><h3>ABOUT THE DEVELOPER</h3><p>Developer: <em class="tbu">to be updated</em>. Experience and delivered projects: <em class="tbu">to be updated</em>. Every home at Nakshatra Homes is planned around light, privacy and well-used space.</p></div>
+   <div class="biglogo"><svg viewBox="0 0 48 48"><use href="#house"/></svg><span>NAKSHATRA HOMES</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band loc" id="location">
+ <div class="wrap loc3">
+  <div><div class="eyebrow">WHERE</div><h2>LOCATION</h2><p>Site address: <em class="tbu">to be updated</em>. The exact pin, route map and landmark distances will be published with the RERA details.</p><a class="btn" style="margin-top:16px" href="https://www.google.com/maps" target="_blank" rel="noopener">Get Directions &#8599;</a><small class="mute" style="display:block;margin-top:6px;font-size:12px">Directions link opens Google Maps; site pin to be updated</small></div>
+  <div class="map"><svg viewBox="0 0 400 160" id="map" role="img" aria-label="Illustrative location map"></svg><small class="mapnote">Illustrative map &middot; Google Map embed to be added once the pin is final</small></div>
+  <ul class="lmk"><li><svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM4 11h16M8 15h.01M16 15h.01M7 18l-2 3M17 18l2 3"/></svg><span>Nearest metro</span><b>XX km</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg><span>School</span><b>XX km</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-4h6v4M12 7v6M9 10h6"/></svg><span>Hospital</span><b>XX km</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Market / mall</span><b>XX km</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/></svg><span>Expressway</span><b>XX km</b></li></ul>
+ </div>
+</section>
+
+<section class="band" id="siteplan-sec" style="padding-bottom:20px">
+ <div class="wrap site reveal">
+  <div><h2>SITE PLAN</h2><div class="rule"></div><p class="mute">Plot layout with stilt parking, gated entry and green edges. Tap to zoom.</p><p class="mute" style="font-size:12.5px">Master plan: single-building project, so there is no separate master plan.</p></div>
+  <div class="spwrap" id="spopen" role="button" tabindex="0" aria-label="Zoom site plan"><svg viewBox="0 0 520 330" id="siteplan" role="img" aria-label="Site plan illustration"></svg><small>Illustrative, not to scale</small></div>
+  <div class="req"><svg viewBox="0 0 24 24" class="ico"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><b>Detailed site plan</b><br>on request<br><button class="btn enq" style="margin-top:12px" data-t="Detailed site plan">Request</button></div>
+ </div>
+</section>
+
+<section class="band trust" id="trust">
+ <div class="wrap">
+  <div class="eyebrow">PEACE OF MIND</div><h2>APPROVALS &amp; HOME LOANS</h2><div class="rule"></div>
+  <div class="tr2 reveal">
+   <div><h3>Banks on board</h3><ul class="banks"><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><span>Bank partner 1</span><small>to be updated</small></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><span>Bank partner 2</span><small>to be updated</small></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><span>Bank partner 3</span><small>to be updated</small></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><span>Bank partner 4</span><small>to be updated</small></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><span>Bank partner 5</span><small>to be updated</small></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><span>Bank partner 6</span><small>to be updated</small></li></ul>
+    <ul class="appr"><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 12l4 4 10-10"/></svg>RERA registration: <em class="tbu">to be updated</em></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 12l4 4 10-10"/></svg>Building plan approval: <em class="tbu">to be updated</em></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 12l4 4 10-10"/></svg>Fire NOC: <em class="tbu">to be updated</em></li></ul></div>
+   <div class="spec"><h3><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg> Project collection account</h3><dl><dt>Account name</dt><dd><em class="tbu">To be updated</em></dd><dt>Bank</dt><dd><em class="tbu">To be updated</em></dd><dt>Account no.</dt><dd><em class="tbu">To be updated</em></dd><dt>IFSC</dt><dd><em class="tbu">To be updated</em></dd><dt style="border:0">Branch</dt><dd style="border:0"><em class="tbu">To be updated</em></dd></dl><p class="mute" style="font-size:12.5px;margin:10px 0 0">Make payments only to the RERA project collection account above. We never ask for payments in cash or to personal accounts.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band cta2">
+ <div class="wrap c2grid reveal">
+  <div class="c2"><svg viewBox="0 0 24 24" class="ico"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg><div><h3>Virtual Site Visit</h3><p>Walk through the homes on a live video call, from anywhere.</p></div><button class="btn enq" data-t="Book a virtual site visit">Book Now</button></div>
+  <div class="c2"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg><div><h3>Download Brochure</h3><p>Plans, specifications and interiors in one PDF.</p></div><button class="btn enq" data-t="Send me the brochure">Get Brochure</button></div>
+ </div>
+</section>
+
+<section class="band faq" id="faq" style="padding-top:20px">
+ <div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>What are the available layouts?</summary><p>3 BHK homes, two per floor in a mirror layout, each with 3 bedrooms, 3 bathrooms, a drawing-cum-dining room and a front balcony. Carpet and super areas will be shared with the RERA details.</p></details>
+  <details><summary>What kind of interior finishes are provided?</summary><p>Premium finishes including marble-look flooring, fluted wood panelling, modular kitchens and designer bathrooms, as seen in the gallery.</p></details>
+  <details><summary>Can I schedule a site visit?</summary><p>Yes. Request a call back and our team will fix a convenient time for your visit.</p></details>
+  <details><summary>What is the pricing?</summary><p>Pricing is shared on enquiry. Leave your number above to get the latest price sheet.</p></details>
+  <details><summary>Is the project currently available for booking?</summary><p>The project is now open for enquiries. Contact us for booking status.</p></details>
+ </div>
+</section>
+
+<footer id="contact" class="woodtex" style="background-color:var(--woodd);background-image:linear-gradient(180deg,#56391f,#3e2817)">
+ <div class="wrap foot">
+  <a class="logo" href="#home"><svg viewBox="0 0 48 48"><use href="#house"/></svg><span>NAKSHATRA HOMES</span></a>
+  <div><h5>Get in Touch</h5><p>📞 <a href="tel:+919910725986">+91 99107 25986</a></p><p>✉ Email: <em class="tbu">to be updated</em></p><p>📍 Address: <em class="tbu">to be updated</em></p></div>
+  <div><h5>Quick Links</h5><div class="ql"><a href="#home">Home</a><a href="#interiors">Interiors</a><a href="#location">Location</a><a href="#about">About</a><a href="#price">Price</a><a href="#plans">Floor Plan</a><a href="#terrace">Terrace</a><a href="#faq">FAQ</a><a href="#highlights">Highlights</a><a href="#amenities">Amenities</a><a href="#contact">Contact</a></div></div>
+  <div><a class="btn enq" href="#home">Enquire Now →</a></div>
+ </div>
+ <div class="wrap rera"><b>Disclaimer:</b> Images, interiors and the terrace view are artist's impressions for representation only. Layouts, specifications and prices are subject to change. This page is not an offer or contract.</div>
+ <div class="wrap legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a></div>
+ <div class="copy">© 2026 Nakshatra Homes. All rights reserved.</div>
+</footer>
+
+<div class="sticky" aria-label="Quick contact">
+ <a href="tel:+919910725986">📞 Call</a>
+ <a href="https://wa.me/919910725986?text=Hi%2C%20I%27m%20interested%20in%20Nakshatra%20Homes">💬 WhatsApp</a>
+ <button class="enq" data-t="">✉ Enquire</button>
+</div>
+<button class="sidetab enq" data-t="">Enquire Now</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <form class="mbox" id="mform">
+  <button type="button" class="x" id="mx" aria-label="Close">×</button>
+  <div class="mside"><svg viewBox="0 0 48 48"><use href="#house"/></svg><b>NAKSHATRA HOMES</b><ul><li>Instant call back</li><li>Best price on request</li><li>Free site visit</li></ul></div>
+  <div class="mmain">
+   <h3 id="mt">Enquire Now</h3>
+   <p class="mute" id="mtopic">Share your details and our team will call you.</p>
+   <label class="field"><input required placeholder="Your Name" aria-label="Your name"></label>
+   <label class="field"><input required type="tel" inputmode="tel" pattern="[0-9+ ]{10,14}" placeholder="Phone Number" aria-label="Phone number"></label>
+   <label class="field"><input type="email" placeholder="Email (optional)" aria-label="Email"></label>
+   <label class="consent"><input type="checkbox" required> I agree to be contacted by Nakshatra Homes by call, SMS, WhatsApp or email, even if I am on DND.</label>
+   <button class="btn" type="submit" style="width:100%;justify-content:center">Submit →</button>
+   <div class="ok" id="mok">Thanks! Our team will call you back shortly.</div>
+  </div>
+ </form>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <button class="x" id="lbx" aria-label="Close">×</button>
+ <button class="arrow prev" id="lbp" aria-label="Previous">‹</button>
+ <img id="lbi" alt="">
+ <button class="arrow next" id="lbn" aria-label="Next">›</button>
+</div>
+
+<script>
+{
+/* hero slider */
+const sl=document.getElementById('slides'),slides=[...sl.children],dots=document.getElementById('dots'),cap=document.getElementById('cap');
+const names=['Facade','Terrace · Pergola Lounge','Terrace · Rooftop Garden','Terrace · Kids\' Play Zone','Terrace · Sunset Deck','Living Room','Dining','Master Bedroom','Modular Kitchen'];
+dots.innerHTML=slides.map((_,i)=>`<button aria-label="Go to slide ${i+1}"></button>`).join('');
+const db=[...dots.children];let cur=0,timer;
+const go=i=>{cur=(i+slides.length)%slides.length;sl.scrollTo({left:cur*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const mark=()=>{cur=Math.round(sl.scrollLeft/sl.clientWidth);db.forEach((d,i)=>d.classList.toggle('on',i===cur));cap.textContent=names[cur]||''};
+sl.addEventListener('scroll',()=>{clearTimeout(sl._t);sl._t=setTimeout(mark,60)});
+db.forEach((d,i)=>d.onclick=()=>{go(i);restart()});
+document.getElementById('prev').onclick=()=>{go(cur-1);restart()};
+document.getElementById('next').onclick=()=>{go(cur+1);restart()};
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);restart()}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);restart()}});
+const restart=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(cur+1),4500)};
+document.querySelector('.hero').addEventListener('mouseenter',()=>clearInterval(timer));
+document.querySelector('.hero').addEventListener('mouseleave',restart);
+mark();restart();
+
+/* nav */
+const bg=document.getElementById('burger'),lk=document.getElementById('links');
+bg.onclick=()=>{const o=lk.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+lk.querySelectorAll('a').forEach(a=>a.onclick=()=>lk.classList.remove('open'));
+
+/* form */
+document.getElementById('enq').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset()});
+
+/* gallery + lightbox */
+const CF=[['living1','LIVING','The Grand Living'],['bed3','ROOMS','The Master Suite'],['dining','DINING','Dining Under Gold Lights'],['ts1','TERRACE','Pergola Lounge'],['kitchen1','KITCHEN','Modular Kitchen'],['hero-wide','FACADE','The Facade'],['ts2','TERRACE','Rooftop Garden'],['ts3','TERRACE','Kids\' Play Zone'],['ts4','TERRACE','Sunset Deck']];
+const stage=document.getElementById('stage');
+stage.insertAdjacentHTML('beforeend',CF.map(([f,t,n],i)=>`<button class="card" data-i="${i}" aria-label="${n}"><span class="tag">${t}</span><img src="img/${f}.avif" alt="${n}" loading="lazy" draggable="false"><span class="ttl">${n}</span><span class="view">VIEW</span></button>`).join(''));
+const cards=[...stage.querySelectorAll('.card')];let gc=0;
+const lay=()=>{const n=CF.length,W=cards[0].offsetWidth,X=[0,.6,.92,1.14,1.3],S=[1,.78,.64,.54,.46];
+ cards.forEach((c,i)=>{let o=((i-gc)%n+n)%n;if(o>n/2)o-=n;const a=Math.abs(o),sg=Math.sign(o);
+  c.classList.toggle('on',o===0);c.style.zIndex=10-a;c.style.opacity=a>4?0:1;c.style.pointerEvents=a>4?'none':'';c.style.filter=o?`brightness(${.5-.05*a})`:'none';
+  c.style.transform=`translate(-50%,-50%) translateX(${sg*X[Math.min(a,4)]*W}px) rotateY(${-sg*Math.min(a,1)*14}deg) scale(${S[Math.min(a,4)]})`})};
+const cgo=i=>{gc=(i+CF.length)%CF.length;lay()};
+cards.forEach((c,i)=>c.onclick=()=>{if(drag)return;i===gc?(L=CF.map(([f,,n])=>['img/'+f+'.avif',n]),show(i),lb.classList.add('on'),document.getElementById('lbx').focus()):cgo(i)});
+document.getElementById('cfp').onclick=()=>cgo(gc-1);document.getElementById('cfn').onclick=()=>cgo(gc+1);
+let sx=null,drag=false;stage.addEventListener('pointerdown',e=>{sx=e.clientX;drag=false});
+stage.addEventListener('pointermove',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40){cgo(gc+(e.clientX<sx?1:-1));sx=null;drag=true}});
+addEventListener('pointerup',()=>{sx=null;setTimeout(()=>drag=false,0)});
+addEventListener('resize',lay);lay();
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let li=0,L=[];
+const show=i=>{li=(i+L.length)%L.length;lbi.src=L[li][0];lbi.alt=L[li][1]};
+const close=()=>lb.classList.remove('on');
+document.getElementById('lbx').onclick=close;
+document.getElementById('lbp').onclick=()=>show(li-1);
+document.getElementById('lbn').onclick=()=>show(li+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+
+/* map */
+let m='<rect width="400" height="160" fill="#f5efe6"/>';
+for(let i=0;i<9;i++)m+=`<path d="M${i*50-20} 0 L${i*50+30} 160" stroke="#e5d6c1" stroke-width="${i%3?4:8}"/>`;
+for(let i=0;i<5;i++)m+=`<path d="M0 ${i*38+10} L400 ${i*38-10}" stroke="#e5d6c1" stroke-width="${i%2?4:7}"/>`;
+m+='<rect x="210" y="70" width="40" height="26" fill="#cfe0b8" transform="rotate(-25 230 83)"/><rect x="250" y="40" width="30" height="20" fill="#cfe0b8"/>';
+m+='<path d="M200 50c-10 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-6-16-16-16z" fill="#6b4a30"/><circle cx="200" cy="66" r="6" fill="#f5efe6"/>';
+document.getElementById('map').innerHTML=m;
+
+/* site plan */
+{
+let t='<rect width="520" height="330" fill="#f6f1e8"/>';
+t+='<rect x="0" y="282" width="520" height="48" fill="#8a8580"/>';
+for(let i=0;i<13;i++)t+=`<rect x="${10+i*40}" y="304" width="22" height="4" fill="#f4f1ea"/>`;
+t+='<text x="260" y="326" text-anchor="middle" font-size="11" fill="#fff" font-family="Poppins">60′-0″ WIDE FRONT ROAD</text>';
+t+='<rect x="70" y="20" width="380" height="250" fill="#dfe8cf" stroke="#9fb488" stroke-width="2"/>';
+t+='<rect x="70" y="250" width="380" height="20" fill="#d9cfc0"/>';
+for(let i=0;i<9;i++){t+=`<circle cx="${84+i*44}" cy="34" r="9" fill="#6f9a52"/><circle cx="${84+i*44}" cy="31" r="5" fill="#8cb56a"/>`}
+for(let j=0;j<4;j++){t+=`<circle cx="84" cy="${80+j*42}" r="9" fill="#6f9a52"/><circle cx="436" cy="${80+j*42}" r="9" fill="#6f9a52"/>`}
+t+='<rect x="120" y="58" width="280" height="172" fill="#fbf8f2" stroke="#5b4334" stroke-width="2.5"/>';
+t+='<rect x="120" y="58" width="140" height="172" fill="#f3ebdf" stroke="#c4b5a2"/><rect x="260" y="58" width="140" height="172" fill="#efe5d6" stroke="#c4b5a2"/>';
+t+='<rect x="240" y="58" width="40" height="44" fill="#c9b79f" stroke="#8a7560"/>';
+t+='<text x="190" y="140" text-anchor="middle" font-size="12" fill="#5b4334" font-family="Poppins" font-weight="600">UNIT A</text><text x="190" y="156" text-anchor="middle" font-size="10" fill="#6b5c50" font-family="Poppins">3 BHK</text>';
+t+='<text x="330" y="140" text-anchor="middle" font-size="12" fill="#5b4334" font-family="Poppins" font-weight="600">UNIT B</text><text x="330" y="156" text-anchor="middle" font-size="10" fill="#6b5c50" font-family="Poppins">3 BHK</text>';
+t+='<text x="260" y="84" text-anchor="middle" font-size="8" fill="#3b2c20" font-family="Poppins">LIFT</text>';
+for(let i=0;i<6;i++)t+=`<rect x="${132+i*44}" y="196" width="34" height="26" rx="3" fill="none" stroke="#a8763e" stroke-dasharray="3 2"/>`;
+t+='<text x="260" y="188" text-anchor="middle" font-size="9" fill="#a8763e" font-family="Poppins">STILT PARKING</text>';
+t+='<rect x="236" y="250" width="48" height="20" fill="#a8763e"/><text x="260" y="263" text-anchor="middle" font-size="8.5" fill="#fff" font-family="Poppins">ENTRY</text>';
+t+='<rect x="100" y="246" width="26" height="20" fill="#5b4334"/><text x="113" y="244" text-anchor="middle" font-size="8" fill="#5b4334" font-family="Poppins">GUARD</text>';
+t+='<g transform="translate(478 52)"><circle r="18" fill="#fff" stroke="#5b4334"/><path d="M0-14 6 4 0 0-6 4z" fill="#5b4334"/><text y="-21" text-anchor="middle" font-size="10" fill="#5b4334" font-family="Poppins">N</text></g>';
+t+='<text x="260" y="14" text-anchor="middle" font-size="10" fill="#6b5c50" font-family="Poppins">41′-5½″</text>';
+document.getElementById('siteplan').innerHTML=t;
+}
+
+/* terrace photos */
+document.querySelectorAll('.tph').forEach(t=>t.onclick=()=>{lbi.src=t.dataset.src;lbi.alt=t.querySelector('img').alt;L=[[lbi.src,lbi.alt]];li=0;lb.classList.add('on');document.getElementById('lbx').focus()});
+
+/* floor plan zoom */
+document.getElementById('fpopen').onclick=()=>{lbi.src='img/floorplan.jpg';lbi.alt='Typical floor plan';L=[[lbi.src,lbi.alt]];li=0;lb.classList.add('on');document.getElementById('lbx').focus()};
+
+/* EMI */
+if(document.getElementById('eA')){
+const A=document.getElementById('eA'),R=document.getElementById('eR'),T=document.getElementById('eT');
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const lak=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':'₹'+(n/1e5).toFixed(1)+' L';
+const calc=()=>{const p=+A.value,r=+R.value/1200,n=+T.value*12,e=p*r*(1+r)**n/((1+r)**n-1);
+ document.getElementById('oA').textContent=lak(p);document.getElementById('oR').textContent=(+R.value).toFixed(2)+'%';document.getElementById('oT').textContent=T.value+' yrs';
+ document.getElementById('emiV').textContent=inr(e);document.getElementById('emiI').textContent=lak(e*n-p);document.getElementById('emiP').textContent=lak(e*n)};
+[A,R,T].forEach(x=>x.addEventListener('input',calc));calc();
+}
+
+/* enquiry popup */
+{
+const md=document.getElementById('modal'),mf=document.getElementById('mform'),tp=document.getElementById('mtopic'),mok=document.getElementById('mok');
+let shown=false;
+const open=t=>{shown=true;tp.textContent=t?('Request: '+t):'Share your details and our team will call you.';mok.style.display='none';md.classList.add('on');setTimeout(()=>mf.querySelector('input').focus(),50)};
+const shut=()=>md.classList.remove('on');
+document.querySelectorAll('.enq').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open(b.dataset.t||'')}));
+document.getElementById('mx').onclick=shut;
+md.addEventListener('click',e=>{if(e.target===md)shut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+mf.addEventListener('submit',e=>{e.preventDefault();mok.style.display='block';mf.reset();setTimeout(shut,1800)});
+
+}
+
+/* reveal */
+document.getElementById('tourplay').onclick=function(){const f=document.createElement('iframe');f.src='https://www.coohom.com/pub/tool/panorama/show?obsPlanId=3FO3ET1UJMPB&locale=en_US';f.title='360 degree home tour';f.allow='fullscreen; gyroscope; accelerometer; xr-spatial-tracking';f.allowFullscreen=true;this.replaceWith(f)};
+
+{const ls=[...document.querySelectorAll('#links a')],hs=new Set(ls.map(a=>a.getAttribute('href'))),set=h=>ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h));
+const so=new IntersectionObserver(es=>es.forEach(e=>{const h='#'+e.target.id;if(e.isIntersecting&&hs.has(h))set(h)}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section[id],footer[id]').forEach(x=>so.observe(x));
+addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)set('#contact');else if(scrollY<200)set('')},{passive:true});ls.forEach(a=>a.addEventListener('click',()=>set(a.getAttribute('href'))));}
+
+{const sp=document.getElementById('spopen');const z=()=>{const sv=document.getElementById('siteplan').outerHTML.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660"');lbi.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv);lbi.alt='Site plan (illustrative)';L=[[lbi.src,lbi.alt]];li=0;lb.classList.add('on');document.getElementById('lbx').focus()};sp.onclick=z;sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();z()}};}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+<script src="chat.js" defer></script>
+</body>
+</html>
