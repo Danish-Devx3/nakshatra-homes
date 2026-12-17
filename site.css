@@ -367,3 +367,6 @@ button[disabled]{opacity:.7;cursor:progress}
 .vposter:hover .vplay,.vposter:focus-visible .vplay{transform:scale(1.08)}
 .vlabel{left:90px;bottom:36px;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 @media(max-width:600px){.vplay{width:50px;height:50px;left:14px;bottom:14px}.vplay svg{width:22px;height:22px}.vlabel{left:74px;bottom:28px;font-size:14px}}
+
+/* Polish: tighter short Home Loans section */
+#trust{padding-bottom:28px}#trust+.cta2{padding-top:0}

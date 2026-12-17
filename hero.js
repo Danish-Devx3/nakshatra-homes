@@ -3,7 +3,7 @@
 { const tr = document.getElementById('trust'); if (tr && !tr.dataset.v2) { tr.dataset.v2 = 1;
   tr.querySelectorAll('.appr,.spec,.banks small,.tr2 h3').forEach(e => e.remove());
   const ey = tr.querySelector('.eyebrow'), h = tr.querySelector('h2'), g = tr.querySelector('.tr2'), b = tr.querySelector('.banks');
-  if (ey) ey.textContent = 'HOME LOANS'; if (h) h.textContent = 'HOME LOAN ASSISTANCE'; if (g) g.style.display = 'block';
+  if (ey) ey.textContent = 'FINANCE'; if (h) h.textContent = 'HOME LOAN ASSISTANCE'; if (g) g.style.display = 'block';
   const msg = '<p class="mute" style="margin:0 0 16px">Home loan assistance is available through our partner banks. <a class="lnk" href="#home">Leave your number and we&rsquo;ll help you get started &rarr;</a></p>';
   if (b) { b.classList.add('banks6'); b.insertAdjacentHTML('beforebegin', msg); } else if (g) g.insertAdjacentHTML('afterbegin', msg); } }
 document.querySelectorAll('em.tbu').forEach(e => { if (e.textContent.trim() === '(to be confirmed)') { const t = e.previousSibling; if (t && t.nodeType === 3) t.textContent = t.textContent.replace(/\s+$/, ''); e.remove(); } });
