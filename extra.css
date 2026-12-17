@@ -257,6 +257,8 @@ body{padding-bottom:64px!important}
 .slide picture,.slide img{position:relative;z-index:1}
 .slide img,.slide.facade img{object-fit:contain!important;object-position:center!important}
 .slide::after,.slide.facade::after{z-index:2}
+/* First slide (facade): zoom in a little so it fills more, lightly cropped */
+.slide.facade img{transform:scale(1.18);transform-origin:center center}
 /* Gallery: each photo at its own shape, 2-column masonry */
 .gal{display:block!important;columns:2;column-gap:8px}
 .gal button{display:block;width:100%;margin:0 0 8px;break-inside:avoid}
@@ -268,4 +270,16 @@ body{padding-bottom:64px!important}
 .tph img{height:auto;object-fit:contain;display:block}
 /* Why-choose photo: whole image within its slot */
 .cw-why img{width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;display:block;margin-left:auto;margin-right:auto}
+}
+/* Mobile bottom bar: Nakshatra house logo in the round Chat button */
+@media(max-width:600px){.schat-o svg.slogo{width:32px!important;height:32px!important;stroke-width:3!important;margin-top:-2px}}
+/* Mobile hero: white background behind every photo (no brown / wood blur), clean white screen */
+@media(max-width:600px){
+header,.hero{background:#fff!important}
+.slide{background:#fff!important}
+.slide::before{display:none!important}
+.slide::after,.slide.facade::after{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.9) 10%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 82%,rgba(255,255,255,.85) 100%)!important}
+.hero .dots button{background:rgba(47,33,22,.22)}
+.hero .dots button.on{background:var(--wood)}
+.hero .form{border:1px solid #eee6dc!important;box-shadow:0 8px 24px rgba(47,33,22,.10)!important}
 }

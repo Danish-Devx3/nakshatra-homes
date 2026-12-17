@@ -388,3 +388,31 @@ button[disabled]{opacity:.7;cursor:progress}
 .locbtns .btn.ghost{background:transparent;color:var(--wood);box-shadow:inset 0 0 0 1.5px var(--wood)}
 .locbtns .btn.ghost:hover{background:var(--wood);color:#fff}
 .foot p{margin:4px 0}.foot .faddr{max-width:260px;line-height:1.45}.foot a[href^=mailto]{word-break:break-all}
+/* Google Map embed in Location */
+.map .gmap{display:block;width:100%;aspect-ratio:16/9;min-height:280px;border:0}
+@media(max-width:600px){.map .gmap{aspect-ratio:4/3;min-height:260px}}
+/* Floor plan + Amenities + Developer: one combined screen */
+.amen{padding:44px 0;text-align:left}
+.amen .eyebrow,.amen h2{text-align:center}
+.amen .rule{margin-left:auto;margin-right:auto}
+.amen h2{font-size:22px;margin-bottom:10px}
+.combo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px;margin-top:18px}
+.planbox{grid-row:1/3}
+.cb{background:#fffaf2;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cbh{font-family:Cinzel,serif;color:var(--brown);font-size:17px;margin:0;letter-spacing:.02em}
+.planbox .fpimg{padding:6px}
+.planbox .fpimg img{max-height:min(46vh,420px);display:block;margin:0 auto}
+.cbsub{font-size:13px;color:var(--mute);margin:0}.cbsub b{color:var(--ink)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{background:var(--beige);border-radius:20px;padding:4px 11px;font-size:12.5px}
+.planbox .btn{align-self:flex-start;margin-top:auto;background:var(--wood)}
+.combo .ag3{grid-template-columns:minmax(0,1fr);gap:12px}
+.combo .ag{background:none;padding:0}
+.combo .ag h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:6px}
+.combo .ag ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;font-size:13.5px}
+.combo .ag svg{width:18px;height:18px}
+.devbox .biglogo{border:0;justify-content:flex-start;font-size:22px;gap:12px}
+.devbox .biglogo svg{width:46px;height:46px}
+.devbox p{margin:0;font-size:14px;color:#4a3a2e}
+@media(max-width:860px){.combo{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.planbox{grid-row:auto}}
+@media(max-width:600px){.amen{padding:32px 0}.combo{gap:12px}.cb{padding:16px}.planbox .btn{align-self:stretch;text-align:center}}

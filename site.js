@@ -50,7 +50,7 @@ for(let i=0;i<9;i++)m+=`<path d="M${i*50-20} 0 L${i*50+30} 160" stroke="#e5d6c1"
 for(let i=0;i<5;i++)m+=`<path d="M0 ${i*38+10} L400 ${i*38-10}" stroke="#e5d6c1" stroke-width="${i%2?4:7}"/>`;
 m+='<rect x="210" y="70" width="40" height="26" fill="#cfe0b8" transform="rotate(-25 230 83)"/><rect x="250" y="40" width="30" height="20" fill="#cfe0b8"/>';
 m+='<path d="M200 50c-10 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-6-16-16-16z" fill="#6b4a30"/><circle cx="200" cy="66" r="6" fill="#f5efe6"/>';
-document.getElementById('map').innerHTML=m;
+const mapEl=document.getElementById('map');if(mapEl)mapEl.innerHTML=m;
 {
 let t='<rect width="520" height="330" fill="#f6f1e8"/>';
 t+='<rect x="0" y="282" width="520" height="48" fill="#8a8580"/>';
