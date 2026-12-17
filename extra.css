@@ -356,3 +356,5 @@ header,.hero{background:#fbf8f4!important}
 @media(max-width:600px){.hero-box>.hlead{display:none!important}}
 /* Desktop enquiry card: no Privacy Policy link beside the consent (footer still links it) */
 @media(min-width:601px){.hero .cpriv{display:none!important}}
+/* Chatbot header is a <header> element: keep it clear of the site header rules (cream bg on mobile hid the white text) */
+.nbot .nbot-h{position:static!important;top:auto!important;z-index:auto!important;background:linear-gradient(180deg,#8f5e37,#7d502e)!important;color:#fff!important;box-shadow:none!important}
