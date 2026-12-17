@@ -64,6 +64,7 @@ document.addEventListener('submit', async e => {
     const first = esc(v.name.split(' ')[0]);
     ok.className = 'ok';
     ok.innerHTML = `Thanks, ${first}! We'll call you on <b>${esc(v.phone)}</b> shortly. Need a quicker reply? <a href="${waLink(`Hi, I'm ${v.name}. I just enquired about Nakshatra Homes${lead.interest && lead.interest !== 'Call back' ? ': ' + lead.interest : ''}. My number: ${v.phone}.`)}" target="_blank" rel="noopener">WhatsApp us</a>.`;
+    if (!f.querySelector('.hp').value && window.nhTrack) nhTrack('generate_lead', { form: f.id === 'enq' ? 'hero' : 'popup', interest: lead.interest || '' });
     f.reset(); f.querySelector('.hp').value = '';
     if (f.id === 'mform') { if (/brochure/i.test(topic)) bro(); setTimeout(() => { const m = document.getElementById('modal'); if (m && m.classList.contains('on')) document.getElementById('mx').click(); ok.style.display = 'none'; }, 4000); }
   } else {
@@ -118,7 +119,7 @@ function finish() {
   const msg = `Hi, I'm ${lead.name}. I'm interested in Nakshatra Homes: ${lead.interest}${lead.when ? ' (preferred: ' + lead.when + ')' : ''}. My number: ${lead.phone}.`;
   if (lead.interest === 'Brochure') bro();
   const w = lead.interest === 'Brochure' ? 1 : window.open(waLink(msg), '_blank', 'noopener');
-  sendLead({ name: lead.name, phone: lead.phone, source: 'Chatbot', interest: lead.interest, message: lead.when ? 'Preferred time: ' + lead.when : '' }).then(ok => { if (!ok) setTimeout(() => bot(`Our server didn't respond, so your request may not have reached us. Please tap <b>Continue on WhatsApp</b> above, or <a href="${TEL}">call ${PHONE}</a>.`), 900); });
+  sendLead({ name: lead.name, phone: lead.phone, source: 'Chatbot', interest: lead.interest, message: lead.when ? 'Preferred time: ' + lead.when : '' }).then(ok => { if (ok && window.nhTrack) nhTrack('generate_lead', { form: 'chatbot', interest: lead.interest || '' }); if (!ok) setTimeout(() => bot(`Our server didn't respond, so your request may not have reached us. Please tap <b>Continue on WhatsApp</b> above, or <a href="${TEL}">call ${PHONE}</a>.`), 900); });
   bot(`Thank you, ${esc(lead.name.split(' ')[0])}! 🙏 ${lead.interest === 'Brochure' ? 'Your brochure is downloading now. ' : ''}Your request is saved and our team will call you on <b>${esc(lead.phone)}</b> shortly.<br><a class="nbot-go" href="${waLink(msg)}" target="_blank" rel="noopener">Continue on WhatsApp →</a>${w ? '' : '<br><small>Tap the button to open WhatsApp.</small>'}`, [['Back to menu', more]], 500);
 }
 F.addEventListener('submit', e => {
