@@ -15,13 +15,60 @@ const sendLead = d => {
   return fetch(LEAD_API, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(() => true, () => false);
 };
 const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
-document.addEventListener('submit', e => {
-  const f = e.target;
-  if (f.id === 'enq') sendLead({ name: f.querySelector('#nm').value, phone: f.querySelector('#ph').value, source: 'Website: hero form', interest: 'Call back' });
-  if (f.id === 'mform') {
-    const i = f.querySelectorAll('.field input'), t = (document.getElementById('mtopic').textContent || '').replace(/^Request: /, '');
-    sendLead({ name: i[0].value, phone: i[1].value, email: i[2] ? i[2].value : '', source: 'Website: enquiry popup', interest: /Share your details/.test(t) ? 'General enquiry' : t });
-    if (/brochure/i.test(t)) bro();
+// Indian mobile: accepts 98xxxxxxxx, +91 98xxx xxxxx, 098xxxxxxxx, 91-98xxxxxxxx. Returns '+91 XXXXXXXXXX' or ''.
+const normPhone = v => { let d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); else if (d.length === 11 && d.startsWith('0')) d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? '+91 ' + d : ''; };
+const PHONE = '+91 99107 25986', TEL = 'tel:+919910725986';
+const fallback = () => `<a href="${TEL}">call ${PHONE}</a> or <a href="${waLink("Hi, I'm interested in Nakshatra Homes.")}" target="_blank" rel="noopener">WhatsApp us</a>`;
+const setErr = (inp, msg) => {
+  const host = inp.closest('.field, .consent') || inp; let el = host.nextElementSibling;
+  if (!el || !el.classList.contains('ferr')) { el = document.createElement('div'); el.className = 'ferr'; el.id = 'e' + Math.random().toString(36).slice(2, 8); el.setAttribute('aria-live', 'polite'); host.after(el); }
+  el.textContent = msg || ''; el.hidden = !msg;
+  if (msg) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', el.id); } else { inp.removeAttribute('aria-invalid'); }
+  return !msg;
+};
+const validate = f => {
+  const [nm, ph] = f.querySelectorAll('input:not([type=checkbox]):not([type=email]):not(.hp)');
+  const em = f.querySelector('input[type=email]'), ck = f.querySelector('input[type=checkbox]');
+  const checks = [
+    setErr(nm, nm.value.trim().replace(/[^\p{L}]/gu, '').length >= 2 ? '' : 'Please enter your name.'),
+    setErr(ph, normPhone(ph.value) ? '' : 'Please enter a valid 10-digit mobile number.'),
+    em ? setErr(em, !em.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()) ? '' : 'Please enter a valid email, or leave it blank.') : true,
+    setErr(ck, ck.checked ? '' : 'Please tick the box so we can contact you.')
+  ];
+  const firstBad = [nm, ph, em, ck][checks.indexOf(false)];
+  if (firstBad) firstBad.focus();
+  return checks.every(Boolean) && { name: nm.value.trim(), phone: normPhone(ph.value), email: em ? em.value.trim() : '' };
+};
+document.querySelectorAll('#enq, #mform').forEach(f => {
+  f.noValidate = true;
+  f.querySelectorAll('input[pattern]').forEach(i => i.removeAttribute('pattern'));
+  if (!f.querySelector('.hp')) f.insertAdjacentHTML('beforeend', '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">');
+  f.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) setErr(e.target, ''); });
+  f.addEventListener('change', e => { if (e.target.type === 'checkbox' && e.target.checked) setErr(e.target, ''); });
+});
+document.addEventListener('submit', async e => {
+  const f = e.target; if (f.id !== 'enq' && f.id !== 'mform') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const ok = f.querySelector('.ok'), btn = f.querySelector('button[type=submit]');
+  if (f.dataset.busy) return;
+  const v = validate(f); if (!v) { ok.style.display = 'none'; return; }
+  const topic = f.id === 'mform' ? (document.getElementById('mtopic').textContent || '').replace(/^Request: /, '') : '';
+  const lead = f.id === 'enq'
+    ? { name: v.name, phone: v.phone, source: 'Website: hero form', interest: 'Call back' }
+    : { name: v.name, phone: v.phone, email: v.email, source: 'Website: enquiry popup', interest: /Share your details/.test(topic) ? 'General enquiry' : topic };
+  const label = btn.innerHTML; f.dataset.busy = 1; btn.disabled = true; btn.textContent = 'Sending…';
+  const bot = f.querySelector('.hp').value ? true : await sendLead(lead);
+  delete f.dataset.busy; btn.disabled = false; btn.innerHTML = label;
+  ok.setAttribute('role', 'status'); ok.style.display = 'block';
+  if (bot) {
+    const first = esc(v.name.split(' ')[0]);
+    ok.className = 'ok';
+    ok.innerHTML = `Thanks, ${first}! We'll call you on <b>${esc(v.phone)}</b> shortly. Need a quicker reply? <a href="${waLink(`Hi, I'm ${v.name}. I just enquired about Nakshatra Homes${lead.interest && lead.interest !== 'Call back' ? ': ' + lead.interest : ''}. My number: ${v.phone}.`)}" target="_blank" rel="noopener">WhatsApp us</a>.`;
+    f.reset(); f.querySelector('.hp').value = '';
+    if (f.id === 'mform') { if (/brochure/i.test(topic)) bro(); setTimeout(() => { const m = document.getElementById('modal'); if (m && m.classList.contains('on')) document.getElementById('mx').click(); ok.style.display = 'none'; }, 4000); }
+  } else {
+    ok.className = 'ok err';
+    ok.innerHTML = `Sorry, we couldn't send your details. Please try again, ${fallback()}.`;
   }
 }, true);
 const logo = '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#house"/></svg>';
@@ -71,7 +118,7 @@ function finish() {
   const msg = `Hi, I'm ${lead.name}. I'm interested in Nakshatra Homes: ${lead.interest}${lead.when ? ' (preferred: ' + lead.when + ')' : ''}. My number: ${lead.phone}.`;
   if (lead.interest === 'Brochure') bro();
   const w = lead.interest === 'Brochure' ? 1 : window.open(waLink(msg), '_blank', 'noopener');
-  sendLead({ name: lead.name, phone: lead.phone, source: 'Chatbot', interest: lead.interest, message: lead.when ? 'Preferred time: ' + lead.when : '' });
+  sendLead({ name: lead.name, phone: lead.phone, source: 'Chatbot', interest: lead.interest, message: lead.when ? 'Preferred time: ' + lead.when : '' }).then(ok => { if (!ok) setTimeout(() => bot(`Our server didn't respond, so your request may not have reached us. Please tap <b>Continue on WhatsApp</b> above, or <a href="${TEL}">call ${PHONE}</a>.`), 900); });
   bot(`Thank you, ${esc(lead.name.split(' ')[0])}! 🙏 ${lead.interest === 'Brochure' ? 'Your brochure is downloading now. ' : ''}Your request is saved and our team will call you on <b>${esc(lead.phone)}</b> shortly.<br><a class="nbot-go" href="${waLink(msg)}" target="_blank" rel="noopener">Continue on WhatsApp →</a>${w ? '' : '<br><small>Tap the button to open WhatsApp.</small>'}`, [['Back to menu', more]], 500);
 }
 F.addEventListener('submit', e => {
@@ -82,9 +129,9 @@ F.addEventListener('submit', e => {
     return bot(`Thanks ${esc(v.split(' ')[0])}! Your <b>mobile number</b>? We'll only use it to share details.`);
   }
   if (step === 'phone') {
-    const d = v.replace(/\D/g, '');
-    if (d.length < 10 || d.length > 12) return bot('That doesn\'t look like a valid number. Please enter a 10-digit mobile number.');
-    lead.phone = (d.length === 10 ? '+91 ' : '+') + d;
+    const np = normPhone(v);
+    if (!np) return bot('That doesn\'t look like a valid number. Please enter a 10-digit mobile number.');
+    lead.phone = np;
     if (lead.interest === 'Site visit') { step = 'when'; I.type = 'text'; I.inputMode = 'text'; I.placeholder = 'e.g. Saturday 11 am'; return bot('When would you like to visit?', [['This weekend', () => { lead.when = 'This weekend'; finish(); }], ['Weekday', () => { lead.when = 'Weekday'; finish(); }], ['Call me to fix a time', () => { lead.when = 'Call to fix'; finish(); }]]); }
     return finish();
   }

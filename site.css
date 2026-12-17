@@ -339,3 +339,11 @@ footer .tbu,.dark .tbu{color:#f2dfc4;border-bottom-color:#c9ab86}
 .ql a,.legal a{display:inline-block;padding-block:2px}
 details>summary{padding-block:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Lead forms */
+.ferr{color:#a12b1f;font-size:12.5px;margin:-4px 0 6px;line-height:1.35}
+.ferr[hidden]{display:none}
+.field:has(input[aria-invalid="true"]){border-color:#a12b1f!important;box-shadow:0 0 0 1px #a12b1f}
+.ok.err{color:#a12b1f}
+.ok a{color:inherit;font-weight:600;text-decoration:underline}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+button[disabled]{opacity:.7;cursor:progress}
