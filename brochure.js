@@ -1,4 +1,3 @@
-/* Nakshatra Homes: brochure PDF built in the browser from the site's own photos */
 (() => {
 const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const ext = window.NH_IMG_EXT || 'webp';
@@ -28,7 +27,6 @@ window.nhBrochure = async function () {
     const head = t => { doc.setFillColor(...cream); doc.rect(0, 0, W, H, 'F'); doc.setTextColor(...wood); doc.setFont('times', 'bold'); doc.setFontSize(9); doc.text('NAKSHATRA HOMES', 14, 12); doc.setTextColor(...ink); doc.setFontSize(20); doc.text(t, 14, 24); doc.setDrawColor(...wood); doc.setLineWidth(.6); doc.line(14, 28, 34, 28); };
     const foot = n => { doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(120, 100, 80); doc.text('Specifications and prices subject to change.  |  +91 99107 25986  |  nakshatrahomes.com', 14, H - 7); doc.text(String(n), W - 14, H - 7, { align: 'right' }); };
     let n = 1;
-    // cover
     const cover = await img('img/hero-wide.' + ext) || await img('img/hero-wide.avif');
     doc.setFillColor(29, 21, 15); doc.rect(0, 0, W, H, 'F');
     if (cover) { const [w, h] = fit(cover, W, H); doc.addImage(cover.d, 'JPEG', (W - w) / 2, (H - h) / 2, w, h); }
@@ -36,7 +34,6 @@ window.nhBrochure = async function () {
     doc.setTextColor(...wood); doc.setFont('times', 'bold'); doc.setFontSize(26); doc.text('NAKSHATRA HOMES', 22, 140);
     doc.setTextColor(...ink); doc.setFont('helvetica', 'normal'); doc.setFontSize(12); doc.text('Premium 3 BHK residences', 22, 150);
     doc.setFontSize(9.5); doc.text(['Two homes per floor  ·  60 ft front road', 'Landscaped rooftop with pergola lounge', 'Interior brochure'], 22, 162);
-    // overview + specs
     doc.addPage(); head('The homes'); n++;
     const specs = [['Configuration', '3 BHK, 2 homes per floor (mirror layout)'], ['Bedrooms', '3, each with a wardrobe'], ['Bathrooms', '3'], ['Living', 'Drawing-cum-dining room'], ['Kitchen', 'Modular kitchen with fridge niche, utility console'], ['Balcony', 'Front balcony with glass railing'], ['Lift', '1 passenger lift (5\'-2" x 5\'-3")'], ['Parking', 'Stilt parking'], ['Front road', '60 ft wide'], ['Plot frontage', '41\'-5½"'], ['Rooftop', 'Pergola lounge, rooftop garden, kids\' play zone, sunset deck'], ['Interiors', 'Marble-look tiles, fluted wood panelling, designer bathrooms']];
     doc.setFontSize(10.5); let y = 40;
@@ -44,7 +41,6 @@ window.nhBrochure = async function () {
     const fp = await img('img/floorplan.' + ext);
     if (fp) { const [w, h] = fit(fp, 125, 150); doc.addImage(fp.d, 'JPEG', 160 + (125 - w) / 2, 36, w, h); doc.setFontSize(8.5); doc.setTextColor(120, 100, 80); doc.text('Typical floor plan', 160, 36 + h + 6); }
     foot(n);
-    // rooms: up to 4 photos per page
     for (const [room, files] of ROOMS) {
       for (let k = 0; k < files.length; k += 4) {
         const set = (await Promise.all(files.slice(k, k + 4).map(f => img(SRC(f))))).filter(Boolean);
@@ -55,7 +51,6 @@ window.nhBrochure = async function () {
         foot(n);
       }
     }
-    // contact
     doc.addPage(); n++; doc.setFillColor(...wood); doc.rect(0, 0, W, H, 'F');
     doc.setTextColor(255, 255, 255); doc.setFont('times', 'bold'); doc.setFontSize(28); doc.text('Book your site visit', W / 2, 80, { align: 'center' });
     doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.text('Call / WhatsApp: +91 99107 25986', W / 2, 100, { align: 'center' });

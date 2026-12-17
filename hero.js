@@ -35,28 +35,21 @@
 }
 document.querySelectorAll('li > b').forEach(b => { if (/^XX km/.test(b.textContent.trim())) b.remove(); });
 document.querySelectorAll('dd').forEach(d => { if (/^to be confirmed$/i.test(d.textContent.trim())) { const t = d.previousElementSibling; if (t && t.tagName === 'DT') t.remove(); d.remove(); } });
-document.querySelectorAll('p').forEach(p => { if (/artist['\u2019]s impressions/i.test(p.textContent)) { p.textContent = p.textContent.replace(/[^.]*artist['\u2019]s impressions[^.]*\.\s*/i, ''); if (!p.textContent.trim()) p.remove(); } });
+document.querySelectorAll('p').forEach(p => { if (/artist['’]s impressions/i.test(p.textContent)) { p.textContent = p.textContent.replace(/[^.]*artist['’]s impressions[^.]*\.\s*/i, ''); if (!p.textContent.trim()) p.remove(); } });
 document.querySelectorAll('em.tbu').forEach(e => { if (/^\(?to be confirmed\)?$/.test(e.textContent.trim())) { const t = e.previousSibling; if (t && t.nodeType === 3) t.textContent = e.textContent.trim().startsWith('(') ? t.textContent.replace(/\s+$/, '') : t.textContent.replace(/;\s*[^;]*$/, ''); e.remove(); } });
 { const lg = document.querySelector('footer .legal'); if (lg && !lg.dataset.v2) { lg.dataset.v2 = 1; lg.innerHTML = '<a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a>'; }
-  const r = document.querySelector('footer .rera'); if (r) r.innerHTML = r.innerHTML.replace(/<b>RERA No\.:<\/b>\s*To be updated\s*(&nbsp;|\u00a0)·(&nbsp;|\u00a0)\s*/, ''); }
+  const r = document.querySelector('footer .rera'); if (r) r.innerHTML = r.innerHTML.replace(/<b>RERA No\.:<\/b>\s*To be updated\s*(&nbsp;| )·(&nbsp;| )\s*/, ''); }
 { const vs = document.querySelector('#video .vslot'); if (vs && !vs.querySelector('video')) {
   vs.removeAttribute('role'); vs.removeAttribute('aria-label');
   vs.innerHTML = '<video controls playsinline preload="metadata" poster="https://zb6vkuibtyskxnwq.public.blob.vercel-storage.com/hero-wide-hd.jpg" aria-label="Nakshatra Homes walkthrough film"></video>';
   vs.querySelector('video').src = 'https://zb6vkuibtyskxnwq.public.blob.vercel-storage.com/walkthrough.mp4';
-  const F = [['walkthrough.mp4', 'Home walkthrough', 'hero-wide-hd.jpg'], ['building-rooftop.mp4', 'Building & rooftop', 'ts1-hd.jpg']];
-  const vcol = document.createElement('div'); vcol.className = 'vcol'; vs.before(vcol); vcol.appendChild(vs);
-  vs.insertAdjacentHTML('beforebegin', '<div class="vtabs" role="tablist" aria-label="Choose a film">' + F.map((f, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-i="${i}">${f[1]}</button>`).join('') + '</div>');
-  const vt = vs.previousElementSibling;
-  vt.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = F[+b.dataset.i]; [...vt.children].forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); const v = vs.querySelector('video'); v.poster = 'https://zb6vkuibtyskxnwq.public.blob.vercel-storage.com/' + f[2]; v.src = 'https://zb6vkuibtyskxnwq.public.blob.vercel-storage.com/' + f[0]; v.loop = f[0] !== 'walkthrough.mp4'; const pp = v.play(); if (pp) pp.catch(() => {}); });
-  const p = document.querySelector('#video .mute'); if (p) p.textContent = 'Walk through the building, living and dining, kitchen, bedrooms and the rooftop terrace. For a room-by-room look, take the 360\u00b0 tour or book a site visit.';
+  const p = document.querySelector('#video .mute'); if (p) p.textContent = 'Walk through the building, living and dining, kitchen, bedrooms and the rooftop terrace. For a room-by-room look, take the 360° tour or book a site visit.';
   const h2 = document.querySelector('#video h2'); if (h2) h2.textContent = 'WALKTHROUGH FILM';
 } }
 { const M = 'https://zb6vkuibtyskxnwq.public.blob.vercel-storage.com/';
   const vid = (src, cls, extra) => { const v = document.createElement('video'); v.className = cls; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'metadata'; if (extra) Object.assign(v, extra); v.src = M + src; return v; };
-  /* sharper hero photos */
   const hd = { 'hero-wide': 'hero-wide-hd.jpg', 'hero-tall': 'hero-tall-hd.jpg', ts1: 'ts1-hd.jpg', ts2: 'ts2-hd.jpg', ts3: 'ts3-hd.jpg', ts4: 'ts4-hd.jpg', living1: 'living1-hd.jpg', dining: 'dining-hd.jpg', bed3: 'bed3-hd.jpg', kitchen1: 'kitchen1-hd.jpg' };
   document.querySelectorAll('#slides img, #slides source').forEach(el => { const a = el.tagName === 'SOURCE' ? 'srcset' : 'src'; const m = (el.getAttribute(a) || '').match(/img\/([\w-]+)\.\w+$/); if (m && hd[m[1]]) el.setAttribute(a, M + hd[m[1]]); });
-  /* hero reel */
   const hero = document.querySelector('.hero');
   if (hero && !hero.querySelector('.hreel') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const w = document.createElement('div'); w.className = 'hreel'; w.setAttribute('aria-hidden', 'true');
@@ -65,25 +58,9 @@ document.querySelectorAll('em.tbu').forEach(e => { if (/^\(?to be confirmed\)?$/
     v.addEventListener('error', () => w.remove());
     hero.querySelector('.slides').after(w); const p = v.play(); if (p) p.catch(() => {});
   }
-  /* why choose: play area */
   const wi = document.querySelector('.why img');
   if (wi) { const v = vid('play-area.mp4', 'why-v'); v.setAttribute('aria-label', 'Kids play zone on the rooftop'); wi.replaceWith(v); }
-  /* highlights: rooftop pergola */
   const hi = document.querySelector('.hl img');
   if (hi) { const v = vid('pergola.mp4', 'hl-v'); v.setAttribute('aria-label', 'Rooftop pergola lounge at dusk'); hi.replaceWith(v); }
-}
-{ const mq = matchMedia('(max-width:600px)');
-  const hdr = document.querySelector('header');
-  if (hdr && !document.querySelector('.mchips')) {
-    const items = [['tour', '360° Tour'], ['interiors', 'Rooms'], ['gallery', 'Gallery'], ['video', 'Film'], ['specs', 'Specs'], ['price', 'Price'], ['plans', 'Floor plan'], ['amenities', 'Amenities'], ['connect', 'Location'], ['faq', 'FAQ']].filter(([id]) => document.getElementById(id));
-    const nav = document.createElement('nav'); nav.className = 'mchips'; nav.setAttribute('aria-label', 'Jump to section');
-    nav.innerHTML = items.map(([id, t]) => `<a href="#${id}" data-id="${id}">${t}</a>`).join('');
-    hdr.after(nav);
-    const links = [...nav.children];
-    const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id)); const on = nav.querySelector('.on'); if (on && mq.matches) nav.scrollTo({ left: on.offsetLeft - 14, behavior: 'smooth' }); } }); }, { rootMargin: '-45% 0px -50% 0px' });
-    items.forEach(([id]) => io.observe(document.getElementById(id)));
-  }
-  /* swipe hints above rails */
-  [['#connect .wlgrid'], ['#amenities .ag3'], ['#price .ptable'], ['#progress .tline'], ['#specs .spec2'], ['#interiors .gal']].forEach(([s]) => { const el = document.querySelector(s); if (el && !el.previousElementSibling?.classList?.contains('rail-hint')) { const h = document.createElement('div'); h.className = 'rail-hint'; h.innerHTML = '<i></i>Swipe to see more'; h.style.display = mq.matches ? '' : 'none'; el.before(h); mq.addEventListener('change', () => h.style.display = mq.matches ? '' : 'none'); } });
 }
 })();

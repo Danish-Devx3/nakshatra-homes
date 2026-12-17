@@ -18,19 +18,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ico{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:8px;background:var(--wood);color:#fff;padding:9px 16px;font-weight:500;cursor:pointer;min-height:40px}
 .btn:hover{background:var(--woodd)}.btn.ghost{background:#fff;color:var(--wood);border:1px solid var(--line)}.btn.ghost:hover{background:var(--beige)}
-/* login */
 .login{min-height:100svh;display:grid;place-items:center;padding:20px}
 .lcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;width:min(380px,100%);box-shadow:0 18px 40px rgba(60,40,25,.12)}
 .lcard h1{font:600 20px Poppins,sans-serif;margin:22px 0 4px}.lcard p{color:var(--mute);margin:0 0 18px;font-size:13px}
 .lcard input{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-bottom:12px;background:#fff;font-size:16px}
 .lcard .btn{width:100%;justify-content:center}
 .err{color:#b3372b;font-size:13px;min-height:20px;margin-top:8px}
-/* app */
 header{position:sticky;top:0;z-index:5;background:var(--beige2);box-shadow:0 1px 0 #d4bf9e}
 .bar{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .bar .sp{flex:1}.bar small{color:var(--mute)}
 main{max-width:1280px;margin:0 auto;padding:20px}
-h2{font:600 22px Poppins,sans-serif;margin:0 0 14px}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stat small{color:var(--mute);font-size:12px;display:block}.stat b{font-size:26px;font-weight:600}
@@ -52,20 +49,17 @@ select.st[data-v="New"]{background:#fff4d9}select.st[data-v="Booked"]{background
 .note{width:100%;min-width:140px;border:1px solid transparent;border-radius:6px;padding:4px 6px;background:none;font-size:12.5px;resize:vertical}
 .note:hover,.note:focus{border-color:var(--line);background:#fff}
 .empty{padding:40px 20px;text-align:center;color:var(--mute)}
-.setup{background:#fff4d9;border:1px solid #e8cf8f;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13.5px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:first-child{grid-column:1/-1}}
 @media(max-width:700px){
  thead{display:none}table,tbody,tr,td{display:block}
  tr{border-top:1px solid var(--line);padding:12px}td{border:0;padding:3px 0}
  td[data-l]:before{content:attr(data-l);display:inline-block;width:76px;color:var(--mute);font-size:12px}
- .tbl{border-radius:12px}
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="house" viewBox="0 0 48 48"><path class="ico" d="M4 22 24 6l20 16M9 18v24h10V30h10v12h10V18" stroke-width="2.4"/><path class="ico" d="M14 22 24 14l10 8" stroke-width="2"/></symbol></svg>
-
 <section class="login" id="login">
  <form class="lcard" id="lform">
   <div class="logo"><svg viewBox="0 0 48 48"><use href="#house"/></svg>NAKSHATRA HOMES</div>
@@ -75,7 +69,6 @@ select.st[data-v="New"]{background:#fff4d9}select.st[data-v="Booked"]{background
   <div class="err" id="lerr" role="alert"></div>
  </form>
 </section>
-
 <div id="app" hidden>
  <header><div class="bar">
   <div class="logo"><svg viewBox="0 0 48 48"><use href="#house"/></svg>NAKSHATRA HOMES</div><small>Leads</small>
@@ -83,11 +76,10 @@ select.st[data-v="New"]{background:#fff4d9}select.st[data-v="Booked"]{background
   <small id="upd"></small>
   <button class="btn ghost" id="refresh">↻ Refresh</button>
   <button class="btn ghost" id="csv">⇩ Export CSV</button>
-  <button class="btn ghost" id="sheet" hidden>Open Sheet</button>
+  <button class="btn ghost" id="sheet">Open Sheet</button>
   <button class="btn" id="out">Sign out</button>
  </div></header>
  <main>
-  <div class="setup" id="setup" hidden></div>
   <div class="stats">
    <div class="stat"><small>Total leads</small><b id="sTot">0</b></div>
    <div class="stat"><small>New (not contacted)</small><b id="sNew">0</b></div>
@@ -108,11 +100,10 @@ select.st[data-v="New"]{background:#fff4d9}select.st[data-v="Booked"]{background
  </main>
 </div>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
 (() => {
-const LEAD_API = 'https://script.google.com/macros/s/AKfycbx3CwRDgCuE_XXLVgIWmCIouHTAisR68kPe14FwgBJYtnbMt8coiZ9fvYQKEJkqfAq5/exec';          // same Apps Script web-app URL as chat.js
-const SHEET_URL = '';         // optional: link to the Google Sheet
+const LEAD_API = 'https://script.google.com/macros/s/AKfycbx3CwRDgCuE_XXLVgIWmCIouHTAisR68kPe14FwgBJYtnbMt8coiZ9fvYQKEJkqfAq5/exec';
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rvTbnoLZK9PDXmlqvQv2-HyZ-z3ITBlhAqiZ4EZImbc/edit';
 const $ = id => document.getElementById(id);
 let key = sessionStorage.getItem('nh_key') || '', leads = [], statuses = ['New','Contacted','Site visit booked','Negotiation','Booked','Not interested'];
 const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 2200); };
@@ -120,31 +111,15 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;
 const api = params => fetch(LEAD_API + '?' + new URLSearchParams(Object.assign({ key }, params)), { redirect: 'follow' }).then(r => r.json());
 const digits = p => String(p).replace(/\D/g, '');
 const fmt = iso => { const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
-
 async function load(first) {
-  if (!LEAD_API) { demo(); return; }
   try {
     const r = await api({});
     if (!r.ok) { if (first) { $('lerr').textContent = 'Wrong password.'; key = ''; sessionStorage.removeItem('nh_key'); } else signOut(); return; }
     leads = r.leads; statuses = r.statuses || statuses; showApp(); render();
     $('upd').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-  } catch (e) { (first ? $('lerr') : $('upd')).textContent = 'Could not reach the lead sheet. Check the Apps Script URL.'; }
+  } catch (e) { (first ? $('lerr') : $('upd')).textContent = 'Could not reach the lead sheet. Please try again.'; }
 }
-function demo() {
-  showApp();
-  $('setup').hidden = false;
-  $('setup').innerHTML = '<b>Setup pending:</b> the Google Sheet is not connected yet, so this portal shows sample rows. Deploy the Apps Script, then paste its web-app URL into <code>LEAD_API</code> in admin.html and chat.js. Leads sent from this browser are listed below too.';
-  let local = []; try { local = JSON.parse(localStorage.getItem('nh_leads') || '[]'); } catch (e) {}
-  const now = Date.now();
-  leads = local.reverse().map((d, i) => Object.assign({ row: 1000 + i, status: 'New', notes: '' }, d))
-    .concat([
-      { row: 2, time: new Date(now - 36e5).toISOString(), name: 'Sample: Rahul Verma', phone: '+91 98XXXXXX01', email: '', source: 'Chatbot', interest: 'Site visit', message: 'Preferred time: This weekend', status: 'New', notes: '' },
-      { row: 3, time: new Date(now - 864e5 * 2).toISOString(), name: 'Sample: Priya Singh', phone: '+91 98XXXXXX02', email: 'priya@example.com', source: 'Website: enquiry popup', interest: 'Price sheet for 3 BHK (front unit)', message: '', status: 'Contacted', notes: 'Call back Monday' }
-    ]);
-  render();
-}
-function showApp() { $('login').hidden = true; $('app').hidden = false; if (SHEET_URL) { $('sheet').hidden = false; $('sheet').onclick = () => open(SHEET_URL, '_blank', 'noopener'); } }
-
+function showApp() { $('login').hidden = true; $('app').hidden = false; $('sheet').onclick = () => open(SHEET_URL, '_blank', 'noopener'); }
 function filtered() {
   const q = $('q').value.toLowerCase().trim(), src = $('fSrc').value, st = $('fSt').value, days = +$('fDays').value;
   const cut = days === 1 ? new Date().setHours(0, 0, 0, 0) : days ? Date.now() - days * 864e5 : 0;
@@ -178,7 +153,6 @@ function render() {
 async function update(row, patch) {
   const l = leads.find(x => x.row === row); if (l) Object.assign(l, patch);
   render();
-  if (!LEAD_API || row >= 1000) return toast('Saved in preview only');
   try { const r = await api(Object.assign({ action: 'update', row }, patch)); toast(r.ok ? 'Saved' : 'Could not save'); } catch (e) { toast('Could not save'); }
 }
 $('rows').addEventListener('change', e => {
@@ -197,7 +171,7 @@ function signOut() { key = ''; sessionStorage.removeItem('nh_key'); $('app').hid
 $('out').onclick = signOut;
 $('lform').onsubmit = e => { e.preventDefault(); key = $('pw').value; sessionStorage.setItem('nh_key', key); $('lerr').textContent = ''; load(true); };
 if (key) load(true);
-setInterval(() => { if (!$('app').hidden && LEAD_API && !document.hidden) load(false); }, 60000);
+setInterval(() => { if (!$('app').hidden && !document.hidden) load(false); }, 60000);
 })();
 </script>
 </body>
