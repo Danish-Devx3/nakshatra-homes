@@ -54,7 +54,7 @@ document.addEventListener('submit', async e => {
   const v = validate(f); if (!v) { ok.style.display = 'none'; return; }
   const topic = f.id === 'mform' ? (document.getElementById('mtopic').textContent || '').replace(/^Request: /, '') : '';
   const lead = f.id === 'enq'
-    ? { name: v.name, phone: v.phone, source: 'Website: hero form', interest: 'Call back' }
+    ? { name: v.name, phone: v.phone, email: v.email, source: 'Website: hero form', interest: 'Call back' }
     : { name: v.name, phone: v.phone, email: v.email, source: 'Website: enquiry popup', interest: /Share your details/.test(topic) ? 'General enquiry' : topic };
   const label = btn.innerHTML; f.dataset.busy = 1; btn.disabled = true; btn.textContent = 'Sending…';
   const bot = f.querySelector('.hp').value ? true : await sendLead(lead);

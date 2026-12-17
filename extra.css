@@ -358,3 +358,20 @@ header,.hero{background:#fbf8f4!important}
 @media(min-width:601px){.hero .cpriv{display:none!important}}
 /* Chatbot header is a <header> element: keep it clear of the site header rules (cream bg on mobile hid the white text) */
 .nbot .nbot-h{position:static!important;top:auto!important;z-index:auto!important;background:linear-gradient(180deg,#8f5e37,#7d502e)!important;color:#fff!important;box-shadow:none!important}
+/* iPhone Safari: give the hero photo a definite height (aspect-ratio alone let the tall facade image stretch it, leaving a gap under shorter photos) and keep consent + button on one row */
+@media(max-width:600px){
+.hero .hmedia{height:360px!important;aspect-ratio:auto!important;min-height:0!important}
+.hero .slides,.hero .slide,.hero .slide picture{height:100%!important}
+.hero .slide img{width:100%!important;height:100%!important}
+.hero .form{flex-wrap:wrap!important;margin-top:6px!important}
+.hero .consent{flex:1 1 40%!important;min-width:0!important}
+.hero .form .btn{flex:0 0 auto!important;white-space:nowrap}
+}
+/* About on mobile: one short 3-line summary instead of lead + long paragraph (desktop keeps full text) */
+.about .ab-m{display:none}
+@media(max-width:600px){
+.about .ab-lead,.about .ab-body{display:none!important}
+.about .ab-m{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-top:8px!important}
+}
+/* Hero enquiry: optional email gets its own full-width row on mobile */
+@media(max-width:600px){.hero .field.fem{flex:1 1 100%!important}}
