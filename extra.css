@@ -101,8 +101,68 @@ header{background:#f6efe6!important;border-bottom:0!important;box-shadow:none!im
 .hero .ferr,.hero .ok{flex:0 0 100%!important}
 }
 
-/* Desktop: hero card sits a little further left on wide screens */
-@media(min-width:1181px){.hero-box{margin-left:calc(-1 * clamp(0px, (100vw - 1180px) / 2, 90px))}}
+/* Desktop: hero card gap from the left edge halved */
+@media(min-width:1001px){.hero-copy .wrap{max-width:none;margin:0;padding-left:calc((max(0px, (100vw - 1180px) / 2) + 4vw - clamp(0px, (100vw - 1180px) / 2, 90px)) / 2)}}
 
 /* Mobile: keep chat button clear of the hero enquiry card */
 @media(max-width:600px){.nbot-fab{bottom:164px!important;right:12px!important;width:48px!important;height:48px!important}.nbot-fab svg{width:26px;height:26px}.nbot-tip{bottom:174px!important;right:70px!important}}
+
+/* About: spec pairs wrapped in <div>; desktop keeps the 2-column table */
+.spec dl>div{display:contents}
+.spec dl>div:last-child dt,.spec dl>div:last-child dd{border-bottom:0}
+/* Mobile: about section fits one screen (between 64px header and 52px bottom bar) */
+@media(max-width:600px){
+.about,.tour+.about{padding:22px 0 20px!important}
+.about h2{font-size:22px}
+.about .eyebrow{font-size:12px}
+.about .ab-intro,.about .rule{display:none}
+.about p{margin:8px 0 0;font-size:13px;line-height:1.5;max-width:none}
+.about .two{gap:14px}
+.about .spec{padding:12px 12px 10px}
+.about .spec h3{font-size:14px;margin-bottom:8px}
+.about .spec dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.about .spec dl>div{display:block;background:#f6efe6;border-radius:6px;padding:6px 10px}
+.about .spec dt,.about .spec dd{border:0!important;padding:0}
+.about .spec dt{font-weight:400;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.about .spec dd{font-weight:600;font-size:13px;line-height:1.3}
+.about .feat3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.about .fcard{display:block;text-align:center;padding:10px 6px}
+.about .fcard svg{width:24px;height:24px;margin:0 auto 4px;display:block}
+.about .fcard h4{font-size:13px;line-height:1.2}
+.about .fcard p{display:none}
+}
+/* Mobile: chat lives in the bottom bar (Call · WhatsApp · Chat · Enquire), no floating round button */
+@media(max-width:600px){
+.nbot-fab,.nbot-tip{display:none!important}
+.sticky{grid-template-columns:repeat(4,1fr)!important}
+.sticky a,.sticky button{font-size:13px!important;padding:14px 2px!important;white-space:nowrap}
+.sticky .schat{background:var(--beige2);color:var(--ink);border-left:1px solid #d4bf9e}
+.sticky .schat[aria-expanded="true"]{background:#e9dcc8;font-weight:600}
+.nbot{bottom:60px!important;height:min(540px,calc(100svh - 132px))!important}
+}
+@media(max-width:600px) and (max-height:740px){
+.about,.tour+.about{padding:16px 0 14px!important}
+.about h2{font-size:20px}
+.about p{font-size:12.5px;line-height:1.45;margin-top:6px}
+.about .two{gap:10px}
+.about .spec{padding:10px 10px 8px}
+.about .spec h3{margin-bottom:6px}
+.about .spec dl>div{padding:4px 9px}
+.about .spec dd{font-size:12.5px}
+.about .feat3{margin-top:10px}
+.about .fcard{padding:8px 4px}
+.about .fcard svg{width:20px;height:20px;margin-bottom:2px}
+.about .fcard h4{font-size:12.5px}
+}
+
+/* Mobile hero: photo fills the whole hero; eyebrow + heading float over its top edge, enquiry card over its bottom */
+@media(max-width:600px){
+.hero{position:relative}
+.hmedia{position:absolute!important;inset:0!important;z-index:0}
+.hero .slides{height:100%!important}
+.heyebrow,.hero h1,.hero-box>p{position:relative;z-index:2}
+.hero .form{margin-top:auto!important;z-index:3}
+.slide::after,.slide.facade::after{background:linear-gradient(180deg,rgba(246,239,230,.96) 0%,rgba(246,239,230,.82) 8%,rgba(246,239,230,0) 20%,rgba(246,239,230,0) 78%,rgba(47,33,22,.25) 100%)}
+.hero .arrow{top:50%!important}
+.hero .dots{bottom:96px!important}
+}

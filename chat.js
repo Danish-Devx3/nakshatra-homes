@@ -157,6 +157,8 @@ function open() {
 function close() { box.classList.remove('on'); fab.setAttribute('aria-expanded', 'false'); fab.classList.remove('open'); setTimeout(() => { if (!box.classList.contains('on')) box.hidden = true; }, 250); }
 fab.onclick = () => (box.classList.contains('on') ? close() : open());
 $('nbotX').onclick = close;
+const sc = document.querySelector('.sticky .schat');
+if (sc) { sc.onclick = () => (box.classList.contains('on') ? close() : open()); new MutationObserver(() => sc.setAttribute('aria-expanded', fab.getAttribute('aria-expanded'))).observe(fab, { attributes: true, attributeFilter: ['aria-expanded'] }); }
 tip.onclick = open;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
 setTimeout(() => { if (!started) tip.classList.add('on'); setTimeout(() => tip.classList.remove('on'), 7000); }, 9000);
