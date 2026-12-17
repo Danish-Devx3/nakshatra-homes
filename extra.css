@@ -166,3 +166,106 @@ body{padding-bottom:64px!important}
 .about .fcard svg{width:20px;height:20px;margin-bottom:2px}
 .about .fcard h4{font-size:12.5px}
 }
+
+/* Mobile hero: photo fills the whole hero; eyebrow + heading float over its top edge, enquiry card over its bottom
+   (screen height minus 64px header and 62px bottom bar) */
+@media(max-width:600px){
+.hero{position:relative;height:calc(100vh - 126px)!important;height:calc(100svh - 126px)!important}
+.hmedia{position:absolute!important;inset:0!important;z-index:0}
+.hero .slides{height:100%!important}
+.heyebrow,.hero h1,.hero-box>p{position:relative;z-index:2}
+.hero .form{margin-top:auto!important;z-index:3}
+.slide::after,.slide.facade::after{background:linear-gradient(180deg,rgba(246,239,230,.96) 0%,rgba(246,239,230,.82) 8%,rgba(246,239,230,0) 20%,rgba(246,239,230,0) 78%,rgba(47,33,22,.25) 100%)}
+.hero .arrow{top:50%!important}
+.hero .dots{bottom:118px!important}
+}
+
+/* Highlights: rooftop video in a framed, captioned card */
+.hlv{position:relative;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#2c211a;box-shadow:0 24px 50px rgba(20,10,4,.35),0 0 0 1px rgba(242,211,168,.25)}
+.hlvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hlv::before{content:"";position:absolute;inset:10px;z-index:1;border:1px solid rgba(242,211,168,.55);border-radius:8px;pointer-events:none}
+.hlv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,12,6,0) 55%,rgba(20,12,6,.72) 100%),radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 60%,rgba(0,0,0,.28) 100%)}
+.hlv figcaption{position:absolute;z-index:2;left:26px;right:26px;bottom:24px;color:#fff;display:grid;gap:2px}
+.hlv figcaption span{font:600 10px Poppins,sans-serif;letter-spacing:.38em;color:#f2d3a8;display:flex;align-items:center;gap:10px}
+.hlv figcaption span::after{content:"";width:34px;height:1px;background:currentColor;opacity:.8}
+.hlv figcaption b{font:500 24px/1.15 'Playfair Display',Georgia,serif;font-weight:500;letter-spacing:.01em}
+.hlv figcaption i{font:400 12.5px Poppins,sans-serif;font-style:normal;color:#eadccb}
+
+/* Mobile: Highlights fits one screen (between 64px header and 62px bottom bar), video ~70% of it */
+@media(max-width:600px){
+#highlights{height:calc(100vh - 126px);height:calc(100svh - 126px);min-height:520px;padding:16px 0 14px!important;display:flex;flex-direction:column;box-sizing:border-box}
+#highlights .wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#highlights .eyebrow{font-size:11px}
+#highlights h2{font-size:22px;margin:2px 0 10px!important}
+#highlights .hl{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;align-items:stretch;gap:12px}
+#highlights .hlv{width:100%}
+#highlights .hlv{flex:1 1 auto;min-height:0;aspect-ratio:auto;border-radius:12px}
+#highlights .hlv figcaption{left:20px;right:20px;bottom:18px}
+#highlights .hlv figcaption b{font-size:21px}
+#highlights .hl ul{flex:0 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+#highlights .hl li{gap:8px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(242,211,168,.18);border-radius:8px;padding:7px 9px}
+#highlights .hl li:last-child{grid-column:1/-1}
+#highlights .hl li svg{width:18px;height:18px}
+#highlights .hl b{font-size:12.5px;line-height:1.2}
+#highlights .hl small{display:none}
+}
+
+/* Connectivity + Why choose: one compact band that fits one screen */
+.cw{padding:clamp(28px,3.5vw,44px) 0}
+.cwgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cw h2{font-size:clamp(22px,2.4vw,30px)}
+.cw .eyebrow{font-size:13px}
+.cw .rule{margin:10px 0 14px}
+.cw .wlgrid{gap:10px}
+.cw .wlgrid li{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.cw .wlgrid svg{flex:none;width:24px;height:24px}
+.cw .wlgrid b{font-size:13.5px;font-weight:500;line-height:1.25}
+.cw .wlgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cw .note{margin-top:10px}
+.cw-why ol{gap:12px}
+.cw-why li{gap:12px;align-items:center}
+.cw-why .n{width:32px;height:32px;font-size:12.5px}
+.cw-why b{font-size:14.5px;line-height:1.3}
+.cw-why small{font-size:13px;line-height:1.4}
+.cw-why img{margin-top:16px;aspect-ratio:auto;height:clamp(140px,24vh,230px)}
+@media(max-width:960px){.cwgrid{grid-template-columns:minmax(0,1fr);gap:22px}.cw .wlgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Mobile: both blocks fit between the 64px header and 62px bottom bar */
+@media(max-width:600px){
+.cw{padding:18px 0 16px}
+.cwgrid{gap:16px}
+.cw h2{font-size:20px}
+.cw .eyebrow{font-size:11.5px}
+.cw .rule{margin:6px 0 10px;width:40px}
+.cw .wlgrid{gap:6px}
+.cw .wlgrid li{flex-direction:column;justify-content:flex-start;gap:4px;padding:8px 4px;text-align:center;border-radius:8px}
+.cw .wlgrid svg{width:22px;height:22px}
+.cw .wlgrid b{font-size:11px;line-height:1.2}
+.cw .note{font-size:11.5px;margin-top:8px}
+.cw-why ol{gap:8px}
+.cw-why .n{width:28px;height:28px;font-size:11.5px}
+.cw-why b{font-size:13.5px}
+.cw-why small{font-size:12px;display:block}
+.cw-why img{margin-top:12px;height:min(150px,calc(100svh - 64px - 62px - 470px))}
+}
+@media(max-width:600px) and (max-height:700px){.cw-why img{display:none}.cw{padding:14px 0 12px}}
+
+/* Mobile: show every photo in full (no cropping) */
+@media(max-width:600px){
+/* Hero slider: whole photo, centred, over a soft blurred copy of itself */
+.slide{overflow:hidden;background:#2c211a}
+.slide::before{content:"";position:absolute;inset:-30px;z-index:0;background:var(--sbg,none) center/cover no-repeat;filter:blur(22px) saturate(1.1);opacity:.85}
+.slide picture,.slide img{position:relative;z-index:1}
+.slide img,.slide.facade img{object-fit:contain!important;object-position:center!important}
+.slide::after,.slide.facade::after{z-index:2}
+/* Gallery: each photo at its own shape, 2-column masonry */
+.gal{display:block!important;columns:2;column-gap:8px}
+.gal button{display:block;width:100%;margin:0 0 8px;break-inside:avoid}
+.gal button:first-child{column-span:all}
+.gal img,.gal button:first-child img{aspect-ratio:auto!important;height:auto;object-fit:contain}
+/* Rooftop cards: natural shape */
+.tgal{align-items:center}
+.tph,.tgal .big,.tgal .tph:not(.big){aspect-ratio:auto!important;height:auto}
+.tph img{height:auto;object-fit:contain;display:block}
+/* Why-choose photo: whole image within its slot */
+.cw-why img{width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;display:block;margin-left:auto;margin-right:auto}
+}

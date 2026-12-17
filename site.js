@@ -108,5 +108,5 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* Desktop: centre the hero card in the beige area of the facade photo (equal beige gap left and right) */
 (()=>{const w=document.querySelector('.hero-copy .wrap'),b=document.querySelector('.hero-box'),h=document.querySelector('.hero');if(!w||!b||!h)return;
 const IW=1671,IH=861,BEIGE_END=680,POS=.72;
-const fit=()=>{if(innerWidth<1001){w.style.paddingLeft='';return}const W=h.clientWidth,H=h.clientHeight,k=Math.max(W/IW,H/IH),off=(IW*k-W)*POS,edge=BEIGE_END*k-off;w.style.paddingLeft=Math.max(16,Math.round((edge-b.offsetWidth)/2))+'px'};
+const fit=()=>{if(innerWidth<1001){w.style.paddingLeft='';return}const W=h.clientWidth,H=h.clientHeight,k=Math.max(W/IW,H/IH),off=(IW*k-W)*POS,edge=BEIGE_END*k-off;w.style.paddingLeft=Math.max(16,Math.round((edge-b.offsetWidth)/2*1.3))+'px'};
 fit();addEventListener('resize',fit);addEventListener('load',fit)})();

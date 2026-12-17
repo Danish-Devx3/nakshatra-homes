@@ -130,7 +130,10 @@
 <div class="wrap">
 <div class="eyebrow">PROJECT</div><h2 style="margin-bottom:22px">HIGHLIGHTS</h2>
 <div class="hl reveal">
-<img decoding="async" src="img/hero-wide.webp" alt="Building elevation" loading="lazy" style="object-position:75% 50%">
+<figure class="hlv">
+<video class="hlvid" muted loop playsinline preload="none" poster="img/rooftop-poster.webp" aria-label="Rooftop pergola lounge at dusk, slow camera glide"><source src="img/rooftop-loop.webm" type="video/webm"><source src="img/rooftop-loop.mp4" type="video/mp4"></video>
+<figcaption><span>ROOFTOP</span><b>Pergola Lounge</b><i>Lit deck, built-in seating, city views</i></figcaption>
+</figure>
 <ul>
 <li><svg viewBox="0 0 24 24" class="ico"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg><div><b>Modern Facade</b><small>Contemporary elevation with a premium look</small></div></li>
 <li><svg viewBox="0 0 24 24" class="ico"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/></svg><div><b>Elegant Living Spaces</b><small>Well-planned layouts for modern families</small></div></li>
@@ -141,24 +144,22 @@
 </div>
 </div>
 </section>
-<section class="band wl" id="connect">
-<div class="wrap">
+<section class="band cw" id="connect">
+<div class="wrap cwgrid">
+<div class="cw-conn">
 <div class="eyebrow">CONNECTIVITY</div><h2>WHY THIS LOCATION</h2><div class="rule"></div>
 <ul class="wlgrid reveal"><li><svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM4 11h16M8 15h.01M16 15h.01M7 18l-2 3M17 18l2 3"/></svg><b>Metro station</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/></svg><b>Expressway / highway</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg><b>Schools</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-4h6v4M12 7v6M9 10h6"/></svg><b>Hospital</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Shopping &amp; mall</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM6 10h12M9 18l-2 3M15 18l2 3"/></svg><b>Railway station</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M2 16l20-6-2-3-7 2-5-6H6l3 7-5 1-2-2H0z"/></svg><b>Airport</b></li><li><svg viewBox="0 0 24 24" class="ico"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><b>Banks &amp; ATMs</b></li></ul>
 <p class="mute note">Ask us for landmark distances and directions from your area.</p>
 </div>
-</section>
-<section class="band why">
-<div class="wrap two reveal" style="align-items:center">
-<div>
+<div class="cw-why why reveal">
 <div class="eyebrow">WHY CHOOSE</div><h2>NAKSHATRA HOMES</h2><div class="rule"></div>
 <ol>
 <li><span class="n">01</span><div><b>Thoughtful Spaces</b><small>Smart layouts designed for comfortable living.</small></div></li>
 <li><span class="n">02</span><div><b>Premium Interiors</b><small>Elegant, modern and long-lasting finishes.</small></div></li>
 <li><span class="n">03</span><div><b>Everyday Convenience</b><small>A home that fits your lifestyle, today and tomorrow.</small></div></li>
 </ol>
-</div>
 <img decoding="async" src="img/living2.webp" alt="Living room interior" loading="lazy">
+</div>
 </div>
 </section>
 <section class="band" id="interiors" style="padding-top:0">
@@ -351,5 +352,6 @@
 <script src="analytics.js" defer></script>
 <script src="site.js" defer></script>
 <script src="chat.js" defer></script>
+<script>(()=>{const v=document.querySelector('.hlvid');if(!v||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)})();</script>
 </body>
 </html>

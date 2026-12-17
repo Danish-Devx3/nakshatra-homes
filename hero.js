@@ -24,4 +24,6 @@ document.querySelectorAll('em.tbu').forEach(e => { if (e.textContent.trim() === 
   const p = document.querySelector('#video .mute'); if (p) p.textContent = 'Take a quick look at the building, the rooftop pergola lounge and the kids’ play area. For a room-by-room look, take the 360° tour or book a site visit.';
   const h2 = document.querySelector('#video h2'); if (h2) h2.textContent = 'WALKTHROUGH FILM';
 } }
+{ const setBg = () => document.querySelectorAll('.slide').forEach(sl => { const im = sl.querySelector('img'); if (!im) return; const u = im.currentSrc || im.src; if (u) sl.style.setProperty('--sbg', `url("${u}")`); });
+  document.querySelectorAll('.slide img').forEach(im => im.addEventListener('load', setBg)); setBg(); matchMedia('(max-width:600px)').addEventListener('change', setBg); }
 })();
