@@ -28,10 +28,16 @@
 {"@type":"WebSite","@id":"https://nakshatrahomes.com/#site","name":"Nakshatra Homes","url":"https://nakshatrahomes.com/","publisher":{"@id":"https://nakshatrahomes.com/#org"}}
 ]}
 </script>
+<link rel="preload" as="image" href="img/hero-tall.webp" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-wide.avif" type="image/avif" media="(min-width:601px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,15 +57,15 @@
 <main id="main">
 <section class="hero" id="home">
 <div class="slides" id="slides" tabindex="0" aria-label="Project photos">
-<div class="slide facade"><picture><source media="(max-width:600px)" srcset="img/hero-tall.webp"><img src="img/hero-wide.avif" alt="Nakshatra Homes building at sunset"></picture></div>
-<div class="slide"><img src="img/ts1.avif" alt="Rooftop pergola lounge with city view"></div>
-<div class="slide"><img src="img/ts2.avif" alt="Rooftop garden with lit pergola"></div>
-<div class="slide"><img src="img/ts3.avif" alt="Kids play zone on the terrace"></div>
-<div class="slide"><img src="img/ts4.avif" alt="Wooden sunset deck under pergola"></div>
-<div class="slide"><img src="img/living1.avif" alt="Living room"></div>
-<div class="slide"><img src="img/dining.avif" alt="Dining area"></div>
-<div class="slide"><img src="img/bed3.avif" alt="Master bedroom"></div>
-<div class="slide"><img src="img/kitchen1.avif" alt="Modular kitchen"></div>
+<div class="slide facade"><picture><source media="(max-width:600px)" srcset="img/hero-tall.webp"><img src="img/hero-wide.avif" alt="Nakshatra Homes building at sunset" fetchpriority="high"></picture></div>
+<div class="slide"><img decoding="async" src="img/ts1.avif" alt="Rooftop pergola lounge with city view"></div>
+<div class="slide"><img decoding="async" src="img/ts2.avif" alt="Rooftop garden with lit pergola"></div>
+<div class="slide"><img decoding="async" src="img/ts3.avif" alt="Kids play zone on the terrace"></div>
+<div class="slide"><img decoding="async" src="img/ts4.avif" alt="Wooden sunset deck under pergola"></div>
+<div class="slide"><img decoding="async" src="img/living1.avif" alt="Living room"></div>
+<div class="slide"><img decoding="async" src="img/dining.avif" alt="Dining area"></div>
+<div class="slide"><img decoding="async" src="img/bed3.avif" alt="Master bedroom"></div>
+<div class="slide"><img decoding="async" src="img/kitchen1.avif" alt="Modular kitchen"></div>
 </div>
 <div class="hero-copy">
 <div class="wrap"><div class="hero-box">
@@ -123,7 +129,7 @@
 <div class="wrap">
 <div class="eyebrow">PROJECT</div><h2 style="margin-bottom:22px">HIGHLIGHTS</h2>
 <div class="hl reveal">
-<img src="img/hero-wide.webp" alt="Building elevation" loading="lazy" style="object-position:75% 50%">
+<img decoding="async" src="img/hero-wide.webp" alt="Building elevation" loading="lazy" style="object-position:75% 50%">
 <ul>
 <li><svg viewBox="0 0 24 24" class="ico"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg><div><b>Modern Facade</b><small>Contemporary elevation with a premium look</small></div></li>
 <li><svg viewBox="0 0 24 24" class="ico"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/></svg><div><b>Elegant Living Spaces</b><small>Well-planned layouts for modern families</small></div></li>
@@ -151,7 +157,7 @@
 <li><span class="n">03</span><div><b>Everyday Convenience</b><small>A home that fits your lifestyle, today and tomorrow.</small></div></li>
 </ol>
 </div>
-<img src="img/living2.webp" alt="Living room interior" loading="lazy">
+<img decoding="async" src="img/living2.webp" alt="Living room interior" loading="lazy">
 </div>
 </section>
 <section class="band" id="interiors" style="padding-top:0">
@@ -174,7 +180,7 @@
 <section class="band vid" id="video">
 <div class="wrap vgrid reveal">
 <div><div class="eyebrow">WALKTHROUGH</div><h2>PROJECT FILM</h2><div class="rule"></div><p class="mute">A guided video walkthrough of the homes, lobby and rooftop is being produced. Prefer a live look today? Take the 360&deg; tour or book a virtual site visit.</p><a class="btn" href="#tour">Take the 360&deg; tour &rarr;</a></div>
-<div class="vslot" role="img" aria-label="Walkthrough video placeholder"><img src="img/living3.webp" alt="" loading="lazy"><span class="vplay"><svg viewBox="0 0 24 24" class="ico"><path d="M10 9l5 3-5 3z"/></svg></span><small>Walkthrough video &middot; coming soon</small></div>
+<div class="vslot" role="img" aria-label="Walkthrough video placeholder"><img decoding="async" src="img/living3.webp" alt="" loading="lazy"><span class="vplay"><svg viewBox="0 0 24 24" class="ico"><path d="M10 9l5 3-5 3z"/></svg></span><small>Walkthrough video &middot; coming soon</small></div>
 </div>
 </section>
 <section class="band" id="specs">
@@ -204,7 +210,7 @@
 <div class="wrap">
 <h2>FLOOR PLAN</h2><div class="rule"></div>
 <div class="fp reveal">
-<button class="fpimg" id="fpopen" aria-label="Zoom floor plan"><img src="img/floorplan.webp" alt="Typical floor plan: two 3 BHK units per floor" loading="lazy"><span>Tap to zoom</span></button>
+<button class="fpimg" id="fpopen" aria-label="Zoom floor plan"><img decoding="async" src="img/floorplan.webp" alt="Typical floor plan: two 3 BHK units per floor" loading="lazy"><span>Tap to zoom</span></button>
 <div class="fpbox">
 <h3>Typical Floor · 2 × 3 BHK</h3>
 <p>Two mirror-image homes per floor around a shared lift, stair and entry lobby. 41′-5½″ wide plot on a 60′ front road.</p>
@@ -226,10 +232,10 @@
 <div class="wrap">
 <div class="eyebrow">ROOFTOP</div><h2>TERRACE VIEW</h2><div class="rule"></div>
 <div class="tgal reveal">
-<button class="tph big" data-src="img/terrace1.webp"><img src="img/terrace1.webp" alt="Rooftop pergola with lawn and lounge seating at dusk" loading="lazy"><span><b>Pergola Lounge</b><i>Green lawn, creepers and city views</i></span></button>
-<button class="tph big" data-src="img/terrace2.webp"><img src="img/terrace2.webp" alt="Rooftop garden with stepping-stone path and lit pergola" loading="lazy"><span><b>Rooftop Garden</b><i>Stone path, planters and warm lights</i></span></button>
-<button class="tph" data-src="img/terrace3.webp"><img src="img/terrace3.webp" alt="Kids play area with swing, slide and climbing wall" loading="lazy"><span><b>Kids' Play Zone</b><i>Swing, slide and climbing wall</i></span></button>
-<button class="tph" data-src="img/terrace4.webp"><img src="img/terrace4.webp" alt="Wooden deck under a pergola with glowing edge lights" loading="lazy"><span><b>Sunset Deck</b><i>Wooden deck with built-in seating</i></span></button>
+<button class="tph big" data-src="img/terrace1.webp"><img decoding="async" src="img/terrace1.webp" alt="Rooftop pergola with lawn and lounge seating at dusk" loading="lazy"><span><b>Pergola Lounge</b><i>Green lawn, creepers and city views</i></span></button>
+<button class="tph big" data-src="img/terrace2.webp"><img decoding="async" src="img/terrace2.webp" alt="Rooftop garden with stepping-stone path and lit pergola" loading="lazy"><span><b>Rooftop Garden</b><i>Stone path, planters and warm lights</i></span></button>
+<button class="tph" data-src="img/terrace3.webp"><img decoding="async" src="img/terrace3.webp" alt="Kids play area with swing, slide and climbing wall" loading="lazy"><span><b>Kids' Play Zone</b><i>Swing, slide and climbing wall</i></span></button>
+<button class="tph" data-src="img/terrace4.webp"><img decoding="async" src="img/terrace4.webp" alt="Wooden deck under a pergola with glowing edge lights" loading="lazy"><span><b>Sunset Deck</b><i>Wooden deck with built-in seating</i></span></button>
 </div>
 <p class="swipe">Swipe to see more →</p>
 <p class="mute" style="margin:14px 0 0;font-size:12.5px">Images are artist's impressions for representation only.</p>
@@ -338,7 +344,7 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
 <button class="x" id="lbx" aria-label="Close">×</button>
 <button class="arrow prev" id="lbp" aria-label="Previous">‹</button>
-<img id="lbi" alt="">
+<img decoding="async" id="lbi" alt="">
 <button class="arrow next" id="lbn" aria-label="Next">›</button>
 </div>
 <script src="site.js" defer></script>
