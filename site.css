@@ -349,3 +349,5 @@ details>summary{padding-block:2px}
 button[disabled]{opacity:.7;cursor:progress}
 /* Keep hero arrows clear of the floating chat button on desktop/tablet */
 @media (min-width:601px){.hero .next{right:100px}.hero .prev{right:154px}}
+/* Location: two columns now that the landmark list is gone */
+@media (min-width:901px){.loc3{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
