@@ -1,6 +1,6 @@
 {
 const sl=document.getElementById('slides'),slides=[...sl.children],dots=document.getElementById('dots'),cap=document.getElementById('cap');
-const names=['Facade','Terrace · Pergola Lounge','Terrace · Rooftop Garden','Terrace · Kids\' Play Zone','Terrace · Sunset Deck','Living Room','Dining','Master Bedroom','Modular Kitchen'];
+const names=['Facade','Living Room','Dining','Master Bedroom','Modular Kitchen'];
 dots.innerHTML=slides.map((_,i)=>`<button aria-label="Go to slide ${i+1}"></button>`).join('');
 const db=[...dots.children];let cur=0,timer;
 const go=i=>{cur=(i+slides.length)%slides.length;sl.scrollTo({left:cur*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};

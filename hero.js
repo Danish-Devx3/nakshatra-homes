@@ -15,7 +15,11 @@ document.querySelectorAll('em.tbu').forEach(e => { if (e.textContent.trim() === 
     vs.innerHTML = '<video controls muted loop autoplay playsinline preload="metadata" aria-label="Nakshatra Homes walkthrough film: building, rooftop pergola and kids play area"></video>';
     const v = vs.querySelector('video'); v.muted = true; v.src = window.NH_FILM;
   } else {
-    vs.innerHTML = '<iframe src="https://drive.google.com/file/d/107iMZ2miuRJkLuJjm9Y2dhI6xNJ3dpeh/preview" title="Nakshatra Homes walkthrough film" loading="lazy" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
+    vs.innerHTML = '<button type="button" class="vposter" aria-label="Play the Nakshatra Homes walkthrough film"><picture><source type="image/webp" srcset="img/walkthrough-poster.webp"><img src="img/walkthrough-poster.jpg" alt="Nakshatra Homes building exterior at dusk" loading="lazy" decoding="async"></picture><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vlabel">Watch the walkthrough</span></button>';
+    vs.querySelector('.vposter').addEventListener('click', () => {
+      vs.innerHTML = '<iframe src="https://drive.google.com/file/d/107iMZ2miuRJkLuJjm9Y2dhI6xNJ3dpeh/preview" title="Nakshatra Homes walkthrough film" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
+      const f = vs.querySelector('iframe'); f.setAttribute('tabindex', '0'); f.focus();
+    }, { once: true });
   }
   const p = document.querySelector('#video .mute'); if (p) p.textContent = 'Take a quick look at the building, the rooftop pergola lounge and the kids’ play area. For a room-by-room look, take the 360° tour or book a site visit.';
   const h2 = document.querySelector('#video h2'); if (h2) h2.textContent = 'WALKTHROUGH FILM';

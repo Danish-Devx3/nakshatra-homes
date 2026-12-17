@@ -126,7 +126,7 @@ F.addEventListener('submit', e => {
   if (step === 'name') {
     if (v.length < 2) return bot('Could you share your full name?');
     lead.name = v; step = 'phone'; I.type = 'tel'; I.inputMode = 'tel'; I.placeholder = '10-digit mobile number'; I.autocomplete = 'tel';
-    return bot(`Thanks ${esc(v.split(' ')[0])}! Your <b>mobile number</b>? We'll only use it to share details.`);
+    return bot(`Thanks ${esc(v.split(' ')[0])}! Your <b>mobile number</b>? We'll only use it to share details (<a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>).`);
   }
   if (step === 'phone') {
     const np = normPhone(v);

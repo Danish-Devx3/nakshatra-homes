@@ -351,3 +351,19 @@ button[disabled]{opacity:.7;cursor:progress}
 @media (min-width:601px){.hero .next{right:100px}.hero .prev{right:154px}}
 /* Location: two columns now that the landmark list is gone */
 @media (min-width:901px){.loc3{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+/* Walkthrough film poster (loads the Drive player on click) */
+.vposter{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#2c211a;border-radius:inherit;overflow:hidden;display:block}
+.vposter img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.vposter:hover img{transform:scale(1.03)}
+.vposter::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(20,12,6,.55))}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(138,90,52,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:1;transition:transform .25s}
+.vplay svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.vposter:hover .vplay,.vposter:focus-visible .vplay{transform:translate(-50%,-50%) scale(1.08)}
+.vlabel{position:absolute;left:20px;bottom:16px;z-index:1;color:#fff;font:500 14px Poppins,sans-serif;letter-spacing:.02em}
+@media(max-width:600px){.vplay{width:62px;height:62px}.vplay svg{width:28px;height:28px}}
+.vslot .vposter img{opacity:1}
+.vplay{left:20px;top:auto;bottom:18px;transform:none;width:58px;height:58px}
+.vplay svg{width:26px;height:26px}
+.vposter:hover .vplay,.vposter:focus-visible .vplay{transform:scale(1.08)}
+.vlabel{left:90px;bottom:36px;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media(max-width:600px){.vplay{width:50px;height:50px;left:14px;bottom:14px}.vplay svg{width:22px;height:22px}.vlabel{left:74px;bottom:28px;font-size:14px}}
