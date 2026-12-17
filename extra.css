@@ -63,4 +63,16 @@ header{background:#f6efe6!important;border-bottom:0!important;box-shadow:none!im
 .hero .form .btn{min-height:44px;margin:0}
 .hero .ferr{margin:-4px 0 0}
 @media(max-height:820px){.hero .form{flex-direction:row;flex-wrap:wrap}.hero .field{flex:1 1 40%;min-width:0;padding:0 10px}.hero .field .ico{display:none}.hero .field input{font-size:13.5px}.hero .consent,.hero .form .btn,.hero .ferr,.hero .ok{flex:0 0 100%}}
+/* compact mobile enquiry: one row of fields, short consent, no inline policy link */
+.hero .form{flex-direction:row!important;flex-wrap:wrap;gap:8px!important;padding:10px!important}
+.hero .field{flex:1 1 40%;min-width:0;height:42px!important;padding:0 10px}
+.hero .field .ico{display:none}
+.hero .field input{font-size:13.5px}
+.hero .consent,.hero .form .btn,.hero .ferr,.hero .ok{flex:0 0 100%}
+.hero .consent{align-items:center!important;font-size:13px!important}
+.hero .cfull,.hero .cpriv{display:none}
+.hero .form .btn{min-height:42px}
 }
+
+/* Desktop: hero card sits a little further left on wide screens */
+@media(min-width:1181px){.hero-box{margin-left:calc(-1 * clamp(0px, (100vw - 1180px) / 2, 90px))}}
