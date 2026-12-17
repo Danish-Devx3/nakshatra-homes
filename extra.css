@@ -19,16 +19,3 @@
 .consent{font-size:13.5px!important;line-height:1.5!important;color:var(--ink)!important;gap:10px!important}
 .consent input{width:20px;height:20px;flex:none;margin-top:1px!important}
 .vslot video{position:relative;z-index:1;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#2c211a;border-radius:inherit}
-.wlgrid .wlimg{margin:-18px -18px 10px;border-radius:10px 10px 0 0;overflow:hidden;line-height:0}
-.wlgrid .wlimg svg{width:100%;height:auto;display:block}
-.wlgrid li{overflow:hidden}
-.nhi{width:17px;height:17px;vertical-align:-3px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2}
-.sticky .nhi{width:16px;height:16px}
-.hreel{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .8s;pointer-events:none;background:#2c211a url(https://zb6vkuibtyskxnwq.public.blob.vercel-storage.com/hero-wide-hd.jpg) center/cover;overflow:hidden}
-.hreel::before{content:"";position:absolute;inset:0;backdrop-filter:blur(14px) brightness(.85);-webkit-backdrop-filter:blur(14px) brightness(.85)}
-.hreel-v{position:absolute;top:6%;bottom:6%;left:66%;transform:translateX(-50%);height:88%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:4px solid rgba(255,250,242,.85)}
-.hero.reel-on .hreel{opacity:1}
-.hero.reel-on .arrow,.hero.reel-on .dots,.hero.reel-on .cap{display:none}
-@media(max-width:600px){.hreel{height:calc(100svh - 184px);min-height:380px;bottom:auto}.hreel::before{display:none}.hreel-v{inset:0;left:0;top:0;transform:none;width:100%;height:100%;border:0;border-radius:0;box-shadow:none}}
-.why-v{display:block;width:100%;max-width:360px;aspect-ratio:9/16;max-height:560px;margin:0 auto;object-fit:cover;border-radius:10px;box-shadow:0 18px 40px rgba(60,40,25,.18)}
-.hl-v{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}

@@ -25,7 +25,7 @@ window.nhBrochure = async function () {
     const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
     const W = 297, H = 210, wood = [138, 90, 52], ink = [47, 33, 22], cream = [250, 245, 236];
     const head = t => { doc.setFillColor(...cream); doc.rect(0, 0, W, H, 'F'); doc.setTextColor(...wood); doc.setFont('times', 'bold'); doc.setFontSize(9); doc.text('NAKSHATRA HOMES', 14, 12); doc.setTextColor(...ink); doc.setFontSize(20); doc.text(t, 14, 24); doc.setDrawColor(...wood); doc.setLineWidth(.6); doc.line(14, 28, 34, 28); };
-    const foot = n => { doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(120, 100, 80); doc.text('Specifications and prices subject to change.  |  +91 99107 25986  |  nakshatrahomes.com', 14, H - 7); doc.text(String(n), W - 14, H - 7, { align: 'right' }); };
+    const foot = n => { doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(120, 100, 80); doc.text("Artist's impressions for representation only. Specifications and prices subject to change.  |  +91 99107 25986  |  nakshatrahomes.com", 14, H - 7); doc.text(String(n), W - 14, H - 7, { align: 'right' }); };
     let n = 1;
     const cover = await img('img/hero-wide.' + ext) || await img('img/hero-wide.avif');
     doc.setFillColor(29, 21, 15); doc.rect(0, 0, W, H, 'F');
@@ -55,7 +55,7 @@ window.nhBrochure = async function () {
     doc.setTextColor(255, 255, 255); doc.setFont('times', 'bold'); doc.setFontSize(28); doc.text('Book your site visit', W / 2, 80, { align: 'center' });
     doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.text('Call / WhatsApp: +91 99107 25986', W / 2, 100, { align: 'center' });
     doc.text('nakshatrahomes.com', W / 2, 112, { align: 'center' });
-    doc.setFontSize(8.5); doc.text('This brochure is not an offer or contract.', W / 2, 190, { align: 'center' });
+    doc.setFontSize(8.5); doc.text('RERA No.: to be updated. Images are artist\'s impressions. This brochure is not an offer or contract.', W / 2, 190, { align: 'center' });
     doc.save('Nakshatra-Homes-Brochure.pdf');
     note.textContent = 'Brochure downloaded ✓';
   } catch (e) {
