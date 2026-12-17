@@ -99,13 +99,23 @@ header{background:#f6efe6!important;border-bottom:0!important;box-shadow:none!im
 .hero .consent{flex:1 1 auto!important;width:auto;font-size:10.5px!important;line-height:1.25!important;padding:0 2px}
 .hero .form .btn{flex:0 0 auto!important;width:auto;min-height:34px!important;padding:0 16px;font-size:13px;border-radius:10px}
 .hero .ferr,.hero .ok{flex:0 0 100%!important}
+/* first screen = photo slider only; eyebrow, heading, intro and enquiry follow below it */
+.hero{height:auto!important;min-height:0!important}
+.hmedia{order:1;flex:0 0 auto;height:calc(100vh - 116px);height:calc(100svh - 116px);min-height:360px}
+.slide::after,.slide.facade::after{background:linear-gradient(180deg,rgba(246,239,230,.35) 0%,rgba(246,239,230,0) 10%,rgba(246,239,230,0) 88%,rgba(246,239,230,.55) 100%)}
+.hero .arrow{top:50%!important}
+.hero .dots{bottom:18px!important}
+.heyebrow{order:2;margin:20px 22px 0}
+.hero h1{order:3;margin:6px 22px 0}
+.hero-box>p{order:4;margin:6px 22px 14px}
+.hero .form{order:5;margin:0 14px 18px!important}
 }
 
 /* Desktop: hero card gap from the left edge halved */
 @media(min-width:1001px){.hero-copy .wrap{max-width:none;margin:0;padding-left:calc((max(0px, (100vw - 1180px) / 2) + 4vw - clamp(0px, (100vw - 1180px) / 2, 90px)) / 2)}}
 
 /* Mobile: keep chat button clear of the hero enquiry card */
-@media(max-width:600px){.nbot-fab{bottom:164px!important;right:12px!important;width:48px!important;height:48px!important}.nbot-fab svg{width:26px;height:26px}.nbot-tip{bottom:174px!important;right:70px!important}}
+@media(max-width:600px){.nbot-fab{bottom:68px!important;right:12px!important;width:48px!important;height:48px!important}.nbot-fab svg{width:26px;height:26px}.nbot-tip{bottom:78px!important;right:70px!important}}
 
 /* About: spec pairs wrapped in <div>; desktop keeps the 2-column table */
 .spec dl>div{display:contents}
@@ -257,8 +267,6 @@ body{padding-bottom:64px!important}
 .slide picture,.slide img{position:relative;z-index:1}
 .slide img,.slide.facade img{object-fit:contain!important;object-position:center!important}
 .slide::after,.slide.facade::after{z-index:2}
-/* First slide (facade): zoom in a little so it fills more, lightly cropped */
-.slide.facade img{transform:scale(1.18);transform-origin:center center}
 /* Gallery: each photo at its own shape, 2-column masonry */
 .gal{display:block!important;columns:2;column-gap:8px}
 .gal button{display:block;width:100%;margin:0 0 8px;break-inside:avoid}
@@ -273,13 +281,40 @@ body{padding-bottom:64px!important}
 }
 /* Mobile bottom bar: Nakshatra house logo in the round Chat button */
 @media(max-width:600px){.schat-o svg.slogo{width:32px!important;height:32px!important;stroke-width:3!important;margin-top:-2px}}
-/* Mobile hero: white background behind every photo (no brown / wood blur), clean white screen */
+/* ===== Mobile homepage hero (mockup): heading, blended photo, stacked enquiry card, 4 highlights ===== */
+.hfeat{display:none}
 @media(max-width:600px){
-header,.hero{background:#fff!important}
-.slide{background:#fff!important}
+header,.hero{background:#fbf8f4!important}
+.hero{height:auto!important;min-height:0!important;max-height:none!important;padding-bottom:6px}
+/* heading block */
+.heyebrow{margin:11px 22px 0!important;font-size:9px!important;letter-spacing:.3em!important}
+.heyebrow::after{width:26px!important}
+.hero h1{margin:6px 22px 0!important;font-size:clamp(15px,4.3vw,18px)!important;line-height:1.08!important;white-space:normal!important;max-width:none;text-wrap:balance}
+.hero-box>p{margin:6px 22px 0!important;font-size:12px!important;line-height:1.5!important;color:#5a4a3c!important}
+/* photo: in the flow, fades into the page at the top */
+.hmedia{position:relative!important;inset:auto!important;order:4;flex:none!important;height:auto!important;aspect-ratio:5/4;margin-top:2px;z-index:0}
+.hero .slides{height:100%!important;min-height:0!important}
+.slide{background:#fbf8f4!important}
 .slide::before{display:none!important}
-.slide::after,.slide.facade::after{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.9) 10%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 82%,rgba(255,255,255,.85) 100%)!important}
-.hero .dots button{background:rgba(47,33,22,.22)}
-.hero .dots button.on{background:var(--wood)}
-.hero .form{border:1px solid #eee6dc!important;box-shadow:0 8px 24px rgba(47,33,22,.10)!important}
+.slide img,.slide.facade img{object-fit:cover!important;object-position:center 72%!important;transform:none!important}
+.slide::after,.slide.facade::after{z-index:2;background:linear-gradient(180deg,#fbf8f4 0%,rgba(251,248,244,.7) 10%,rgba(251,248,244,0) 24%,rgba(251,248,244,0) 85%,rgba(251,248,244,.6) 100%)!important}
+.hero .arrow,.hero .dots,.hero .cap{display:none!important}
+/* enquiry card */
+.hero .form{order:5;margin:-34px 16px 0!important;padding:20px 18px 18px!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:12px!important;background:#fffdf9!important;border:1px solid #efe7dc!important;border-radius:18px!important;box-shadow:0 12px 32px rgba(47,33,22,.10)!important}
+.hero .ftitle{position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;margin:0 0 2px!important;font:500 21px 'Playfair Display',Georgia,serif!important;color:#2f2116}
+.hero .field{flex:none!important;height:48px!important;margin:0!important;padding:0 14px!important;gap:12px!important;background:#fff!important;border:1px solid #e4d9cb!important;border-radius:8px!important;box-shadow:none!important}
+.hero .field:focus-within{border-color:var(--wood)!important;box-shadow:0 0 0 1px var(--wood)!important}
+.hero .field .ico{display:block!important;width:18px!important;color:#4a3a2e!important;opacity:1!important}
+.hero .field input{font:400 14.5px Poppins,sans-serif!important}
+.hero .consent{flex:none!important;width:auto!important;display:flex!important;align-items:center!important;gap:10px!important;padding:0!important;font-size:11.5px!important;line-height:1.4!important;color:#3d2f24!important}
+.hero .consent input{width:20px!important;height:20px!important;flex:none}
+.hero .cfull{display:inline!important}
+.hero .cpriv{display:block!important;flex:0 0 auto;max-width:64px;border-left:1px solid #d9c7b2;padding-left:12px;color:var(--wood);text-decoration:underline;line-height:1.35;font-size:12px}
+.hero .form .btn{flex:none!important;width:100%!important;min-height:50px!important;padding:0 16px!important;border-radius:8px!important;font:500 15.5px Poppins,sans-serif!important;justify-content:center;box-shadow:none!important}
+.hero .ferr,.hero .ok{flex:none!important}
+/* four highlights */
+.hfeat{order:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:18px 10px 14px;padding:0}
+.hfeat li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:11.5px;line-height:1.3;color:#2f2116;padding:0 4px}
+.hfeat li+li{border-left:1px solid #d9c7b2}
+.hfeat svg{width:26px;height:26px;color:var(--wood);stroke-width:1.4}
 }

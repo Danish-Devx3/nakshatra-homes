@@ -416,3 +416,7 @@ button[disabled]{opacity:.7;cursor:progress}
 .devbox p{margin:0;font-size:14px;color:#4a3a2e}
 @media(max-width:860px){.combo{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.planbox{grid-row:auto}}
 @media(max-width:600px){.amen{padding:32px 0}.combo{gap:12px}.cb{padding:16px}.planbox .btn{align-self:stretch;text-align:center}}
+/* Google Map: warm beige + wood tint to match the theme */
+.loc .map{background:var(--beige2);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(77,50,32,.16)}
+.map .gmap{border-radius:8px;filter:sepia(.55) saturate(.85) hue-rotate(-8deg) brightness(.97) contrast(.95);transition:filter .4s}
+.map .gmap:hover,.map .gmap:focus{filter:sepia(.25) saturate(.95) brightness(.99)}
