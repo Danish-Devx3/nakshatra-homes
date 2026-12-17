@@ -11,16 +11,24 @@ document.querySelectorAll('em.tbu').forEach(e => { if (e.textContent.trim() === 
   const r = document.querySelector('footer .rera'); if (r) r.innerHTML = r.innerHTML.replace(/<b>RERA No\.:<\/b>\s*To be updated\s*(&nbsp;| )·(&nbsp;| )\s*/, ''); }
 { const vs = document.querySelector('#video .vslot'); if (vs && !vs.querySelector('video')) {
   vs.removeAttribute('role'); vs.removeAttribute('aria-label');
-  if (window.NH_FILM) {
-    vs.innerHTML = '<video controls muted loop autoplay playsinline preload="metadata" aria-label="Nakshatra Homes walkthrough film: building, rooftop pergola and kids play area"></video>';
-    const v = vs.querySelector('video'); v.muted = true; v.src = window.NH_FILM;
-  } else {
-    vs.innerHTML = '<button type="button" class="vposter" aria-label="Play the Nakshatra Homes walkthrough film"><picture><source type="image/webp" srcset="img/walkthrough-poster.webp"><img src="img/walkthrough-poster.jpg" alt="Nakshatra Homes building exterior at dusk" loading="lazy" decoding="async"></picture><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vlabel">Watch the walkthrough</span></button>';
-    vs.querySelector('.vposter').addEventListener('click', () => {
-      vs.innerHTML = '<iframe src="https://drive.google.com/file/d/107iMZ2miuRJkLuJjm9Y2dhI6xNJ3dpeh/preview" title="Nakshatra Homes walkthrough film" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
-      const f = vs.querySelector('iframe'); f.setAttribute('tabindex', '0'); f.focus();
-    }, { once: true });
-  }
+  /* Two short clips (1s to 9s of each film), stored locally: they load at once and loop natively, so there is no seeking or buffering. */
+  const F = [['img/walkthrough-loop.mp4', 'Home walkthrough', 'img/walkthrough-loop.webp'], ['img/building-rooftop-loop.mp4', 'Building & rooftop', 'img/building-rooftop-loop.webp']];
+  vs.innerHTML = '<video muted loop autoplay playsinline preload="auto" aria-label="Nakshatra Homes walkthrough film"></video><div class="vctl"><button type="button" class="vfs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>';
+  const v = vs.querySelector('video'); v.muted = true; v.defaultMuted = true;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches; let vis = false, user = false;
+  if (RM) v.removeAttribute('autoplay');
+  const play = () => { if (!vis || (RM && !user)) return; const p = v.play(); if (p) p.catch(() => {}); };
+  const load = f => { v.poster = f[2]; v.src = f[0]; play(); };
+  load(F[0]);
+  /* play only while on screen */
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; vis ? play() : v.pause(); }), { threshold: 0.3 }).observe(vs); else vis = true;
+  vs.addEventListener('click', e => { if (e.target.closest('.vctl')) return; user = true; vis = true; v.paused ? play() : v.pause(); });
+  vs.querySelector('.vfs').onclick = () => { const fn = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (fn) { const r = fn.call(v); if (r && r.catch) r.catch(() => {}); } };
+  /* film tabs */
+  const vcol = document.createElement('div'); vcol.className = 'vcol'; vs.before(vcol); vcol.appendChild(vs);
+  vs.insertAdjacentHTML('beforebegin', '<div class="vtabs" role="tablist" aria-label="Choose a film">' + F.map((f, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-i="${i}">${f[1]}</button>`).join('') + '</div>');
+  const vt = vs.previousElementSibling;
+  vt.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return; [...vt.children].forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); user = true; load(F[+b.dataset.i]); });
   const p = document.querySelector('#video .mute'); if (p) p.textContent = 'Take a quick look at the building, the rooftop pergola lounge and the kids’ play area. For a room-by-room look, take the 360° tour or book a site visit.';
   const h2 = document.querySelector('#video h2'); if (h2) h2.textContent = 'WALKTHROUGH FILM';
 } }

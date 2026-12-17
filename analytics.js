@@ -37,7 +37,8 @@
     if (href.startsWith('tel:')) nhTrack('click_call', { area });
     else if (/wa\.me|whatsapp/i.test(href)) nhTrack('click_whatsapp', { area });
     else if (/coohom/i.test(href)) nhTrack('open_360_tour', { area });
-    else if (a.classList.contains('vposter')) nhTrack('play_walkthrough', { area });
+    else if (a.closest('.vtabs')) nhTrack('play_walkthrough', { area, film: a.textContent.trim() });
+    else if (a.classList.contains('vfs')) nhTrack('walkthrough_fullscreen', { area });
     else if (a.classList.contains('enq')) nhTrack('open_enquiry', { area, topic: a.dataset.t || '' });
   }, true);
 })();
