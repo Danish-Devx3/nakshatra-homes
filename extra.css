@@ -131,17 +131,29 @@ header{background:#f6efe6!important;border-bottom:0!important;box-shadow:none!im
 .about .fcard h4{font-size:13px;line-height:1.2}
 .about .fcard p{display:none}
 }
-/* Mobile: chat lives in the bottom bar (Call · WhatsApp · Chat · Enquire), no floating round button */
+/* Mobile: 3-item bottom bar (Call · raised round Chat · Brochure); no floating chat button */
 @media(max-width:600px){
 .nbot-fab,.nbot-tip{display:none!important}
-.sticky{grid-template-columns:repeat(4,1fr)!important}
-.sticky a,.sticky button{font-size:13px!important;padding:14px 2px!important;white-space:nowrap}
-.sticky .schat{background:var(--beige2);color:var(--ink);border-left:1px solid #d4bf9e}
-.sticky .schat[aria-expanded="true"]{background:#e9dcc8;font-weight:600}
-.nbot{bottom:60px!important;height:min(540px,calc(100svh - 132px))!important}
+body{padding-bottom:64px!important}
+.sticky{grid-template-columns:1fr 1fr 1fr!important;align-items:end;height:62px;background:#fff!important;box-shadow:0 -6px 20px rgba(60,40,25,.10)!important;overflow:visible;padding-bottom:env(safe-area-inset-bottom)}
+.sticky a,.sticky button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:62px;padding:0!important;font:500 12.5px Poppins,sans-serif!important;color:#6b5a4b!important;background:none!important;border:0;min-height:0}
+.sticky svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sticky .schat{justify-content:flex-end;padding-bottom:9px!important;color:var(--wood)!important;font-weight:600!important;position:relative}
+.schat-o{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:linear-gradient(160deg,#9a6a42,#7a4d2b);color:#fff;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(80,50,25,.3);transition:transform .2s}
+.schat-o svg{width:20px!important;height:20px!important;stroke-width:1.9!important}
+.schat[aria-expanded="true"] .schat-o{transform:translateX(-50%) scale(.92);background:#4d3220}
+.nbot{bottom:100px!important;height:min(540px,calc(100svh - 170px))!important}
 }
+/* About: logo mark beside the heading on mobile */
+.ab-mark{display:none}
+@media(max-width:600px){
+.about .ab-logo{display:flex;align-items:center;gap:10px;margin-top:4px}
+.about .ab-mark{display:block;flex:0 0 auto;width:34px;height:34px;color:var(--gold2)}
+}
+@media(max-width:600px) and (max-height:740px){.about .ab-mark{width:30px;height:30px}}
+/* About: tighter on short phones (e.g. iPhone SE) so it still fits one screen */
 @media(max-width:600px) and (max-height:740px){
-.about,.tour+.about{padding:16px 0 14px!important}
+.about,.tour+.about{padding:14px 0 12px!important}
 .about h2{font-size:20px}
 .about p{font-size:12.5px;line-height:1.45;margin-top:6px}
 .about .two{gap:10px}
@@ -153,16 +165,4 @@ header{background:#f6efe6!important;border-bottom:0!important;box-shadow:none!im
 .about .fcard{padding:8px 4px}
 .about .fcard svg{width:20px;height:20px;margin-bottom:2px}
 .about .fcard h4{font-size:12.5px}
-}
-
-/* Mobile hero: photo fills the whole hero; eyebrow + heading float over its top edge, enquiry card over its bottom */
-@media(max-width:600px){
-.hero{position:relative}
-.hmedia{position:absolute!important;inset:0!important;z-index:0}
-.hero .slides{height:100%!important}
-.heyebrow,.hero h1,.hero-box>p{position:relative;z-index:2}
-.hero .form{margin-top:auto!important;z-index:3}
-.slide::after,.slide.facade::after{background:linear-gradient(180deg,rgba(246,239,230,.96) 0%,rgba(246,239,230,.82) 8%,rgba(246,239,230,0) 20%,rgba(246,239,230,0) 78%,rgba(47,33,22,.25) 100%)}
-.hero .arrow{top:50%!important}
-.hero .dots{bottom:96px!important}
 }
