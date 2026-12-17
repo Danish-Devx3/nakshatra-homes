@@ -87,8 +87,9 @@ document.getElementById('emiV').textContent=inr(e);document.getElementById('emiI
 }
 {
 const md=document.getElementById('modal'),mf=document.getElementById('mform'),tp=document.getElementById('mtopic'),mok=document.getElementById('mok');
-const open=t=>{tp.textContent=t?('Request: '+t):'Share your details and our team will call you.';mok.style.display='none';md.classList.add('on');setTimeout(()=>mf.querySelector('input').focus(),50)};
-const shut=()=>md.classList.remove('on');
+let opener=null;const open=t=>{opener=document.activeElement;tp.textContent=t?('Request: '+t):'Share your details and our team will call you.';mok.style.display='none';md.classList.add('on');setTimeout(()=>mf.querySelector('input').focus(),50)};
+const shut=()=>{if(!md.classList.contains('on'))return;md.classList.remove('on');if(opener&&opener.focus)opener.focus();};
+md.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...md.querySelectorAll('a[href],button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
 document.querySelectorAll('.enq').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open(b.dataset.t||'')}));
 document.getElementById('mx').onclick=shut;
 md.addEventListener('click',e=>{if(e.target===md)shut()});

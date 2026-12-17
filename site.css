@@ -324,3 +324,18 @@ footer{color:#f1e4d2}
 #spopen{cursor:zoom-in}
 @media(max-width:960px){.wlgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid,.spec2,.tr2{grid-template-columns:minmax(0,1fr)}.ag3{grid-template-columns:minmax(0,1fr)}.tline{grid-template-columns:repeat(2,minmax(0,1fr))}.tline:before{display:none}}
 @media(max-width:600px){.idname b{font-size:16px}.badges li{font-size:12px}.banks{grid-template-columns:repeat(2,minmax(0,1fr))}.tline{grid-template-columns:minmax(0,1fr)}.wlgrid li{padding:14px}.hero .form .btn{margin-bottom:6px}}
+/* Accessibility (WCAG 2.2 AA) */
+.skip{position:absolute;left:8px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-weight:500;text-decoration:none}
+.skip:focus{top:8px}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--wood2);outline-offset:2px}
+.dark a:focus-visible,.dark button:focus-visible,footer a:focus-visible,.hero a:focus-visible,.hero button:focus-visible{outline-color:#f2dfc4}
+.eyebrow{color:var(--wood)}
+.dark .eyebrow{color:#fbf1e3}
+.tbu{color:#6f5236;border-bottom-color:#a9784a}
+footer .tbu,.dark .tbu{color:#f2dfc4;border-bottom-color:#c9ab86}
+.foot h3{margin:0 0 8px;font-size:14px;color:#fff;font-weight:500}
+.dots button{position:relative}
+.dots button::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%)}
+.ql a,.legal a{display:inline-block;padding-block:2px}
+details>summary{padding-block:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

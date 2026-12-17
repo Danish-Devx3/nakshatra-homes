@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="chat.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute">
 <symbol id="house" viewBox="0 0 48 48"><path class="ico" d="M4 22 24 6l20 16M9 18v24h10V30h10v12h10V18" stroke-width="2.4"/><path class="ico" d="M14 22 24 14l10 8" stroke-width="2"/></symbol>
 </svg>
@@ -47,6 +48,7 @@
 <a class="btn enq" href="#home">Enquire Now</a>
 </div>
 </header>
+<main id="main">
 <section class="hero" id="home">
 <div class="slides" id="slides" tabindex="0" aria-label="Project photos">
 <div class="slide facade"><picture><source media="(max-width:600px)" srcset="img/hero-tall.webp"><img src="img/hero-wide.avif" alt="Nakshatra Homes building at sunset"></picture></div>
@@ -65,8 +67,8 @@
 <p>Thoughtfully designed homes with modern architecture, elegant interiors and everyday comfort.</p>
 <form class="form" id="enq">
 <h2 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Enquire Now</h2>
-<label class="field"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><input id="nm" required placeholder="Your Name" aria-label="Your name"></label>
-<label class="field"><svg viewBox="0 0 24 24" class="ico"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><input id="ph" required type="tel" inputmode="tel" pattern="[0-9+ ]{10,14}" placeholder="Your Phone Number" aria-label="Your phone number"></label>
+<label class="field"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><input id="nm" required autocomplete="name" placeholder="Your Name" aria-label="Your name"></label>
+<label class="field"><svg viewBox="0 0 24 24" class="ico"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><input id="ph" required type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,14}" placeholder="Your Phone Number" aria-label="Your phone number"></label>
 <label class="consent"><input type="checkbox" required> I agree to be contacted by Nakshatra Homes by call, SMS, WhatsApp or email, even if I am on DND.</label>
 <button class="btn" type="submit">Get a Call Back →</button>
 <div class="ok" id="ok">Thanks! Our team will call you back shortly.</div>
@@ -301,11 +303,12 @@
 <details><summary>Is the project currently available for booking?</summary><p>The project is now open for enquiries. Contact us for booking status.</p></details>
 </div>
 </section>
+</main>
 <footer id="contact" class="woodtex" style="background-color:var(--woodd);background-image:linear-gradient(180deg,#56391f,#3e2817)">
 <div class="wrap foot">
 <a class="logo" href="#home"><svg viewBox="0 0 48 48"><use href="#house"/></svg><span>NAKSHATRA HOMES</span></a>
-<div><h5>Get in Touch</h5><p>📞 <a href="tel:+919910725986">+91 99107 25986</a></p><p>✉ Email: <em class="tbu">to be updated</em></p><p>📍 Address: <em class="tbu">to be updated</em></p></div>
-<div><h5>Quick Links</h5><div class="ql"><a href="#home">Home</a><a href="#tour">360&deg; Tour</a><a href="#location">Location</a><a href="#about">About</a><a href="#price">Price</a><a href="#plans">Floor Plan</a><a href="#terrace">Terrace</a><a href="#faq">FAQ</a><a href="#highlights">Highlights</a><a href="#amenities">Amenities</a><a href="#progress">Updates</a><a href="#trust">Approvals</a></div></div>
+<div><h3>Get in Touch</h3><p>📞 <a href="tel:+919910725986">+91 99107 25986</a></p><p>✉ Email: <em class="tbu">to be updated</em></p><p>📍 Address: <em class="tbu">to be updated</em></p></div>
+<div><h3>Quick Links</h3><div class="ql"><a href="#home">Home</a><a href="#tour">360&deg; Tour</a><a href="#location">Location</a><a href="#about">About</a><a href="#price">Price</a><a href="#plans">Floor Plan</a><a href="#terrace">Terrace</a><a href="#faq">FAQ</a><a href="#highlights">Highlights</a><a href="#amenities">Amenities</a><a href="#progress">Updates</a><a href="#trust">Approvals</a></div></div>
 <div><a class="btn enq" href="#home">Enquire Now →</a></div>
 </div>
 <div class="wrap rera"><b>RERA No.:</b> To be updated &nbsp;·&nbsp; <b>Disclaimer:</b> Images, interiors and the terrace view are artist's impressions for representation only. Layouts, specifications and prices are subject to change. This page is not an offer or contract.</div>
@@ -325,9 +328,9 @@
 <div class="mmain">
 <h3 id="mt">Enquire Now</h3>
 <p class="mute" id="mtopic">Share your details and our team will call you.</p>
-<label class="field"><input required placeholder="Your Name" aria-label="Your name"></label>
-<label class="field"><input required type="tel" inputmode="tel" pattern="[0-9+ ]{10,14}" placeholder="Phone Number" aria-label="Phone number"></label>
-<label class="field"><input type="email" placeholder="Email (optional)" aria-label="Email"></label>
+<label class="field"><input required autocomplete="name" placeholder="Your Name" aria-label="Your name"></label>
+<label class="field"><input required type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,14}" placeholder="Phone Number" aria-label="Phone number"></label>
+<label class="field"><input type="email" autocomplete="email" placeholder="Email (optional)" aria-label="Email"></label>
 <label class="consent"><input type="checkbox" required> I agree to be contacted by Nakshatra Homes by call, SMS, WhatsApp or email, even if I am on DND.</label>
 <button class="btn" type="submit" style="width:100%;justify-content:center">Submit →</button>
 <div class="ok" id="mok">Thanks! Our team will call you back shortly.</div>
