@@ -22,7 +22,11 @@
 
 /* ===== Hero (matches owner mockups) ===== */
 .hero{background:#f6efe6}
-.hero .arrow,.hero .dots,.hero .cap{display:none!important}
+.hmedia{position:absolute;inset:0}
+.hero .cap{top:auto;bottom:34px;right:auto;left:50%;transform:translateX(-50%);display:none}
+/* every slide blends into the beige page on the text side */
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#f6efe6 0%,rgba(246,239,230,.96) 26%,rgba(246,239,230,.55) 42%,rgba(246,239,230,0) 58%)}
+.slide.facade::after{background:linear-gradient(90deg,rgba(246,239,230,.35),rgba(246,239,230,0) 45%)}
 .hero-box{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;padding:0!important;max-width:500px!important}
 .heyebrow{display:flex;align-items:center;gap:18px;font:600 13px Poppins,sans-serif;letter-spacing:.42em;color:var(--wood)}
 .heyebrow::after{content:"";width:78px;height:1px;background:currentColor;opacity:.7}
@@ -36,18 +40,28 @@
 .hfeat li:first-child{border-left:0}
 .hfeat svg{width:28px;height:28px;fill:none;stroke:var(--wood);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 @media(min-width:601px) and (max-height:820px){.hero h1{font-size:clamp(36px,3.8vw,52px)}.hero-box>p{margin:12px 0 16px;font-size:16.5px}.hfeat{margin-top:14px}.hero .form{padding:16px 18px 14px!important}}
-
 @media(min-width:1200px){.hero-copy .wrap{max-width:none;padding-left:clamp(48px,5.5vw,120px)}}
-@media(min-width:601px) and (max-width:1199px){.hero-box{background:rgba(248,242,234,.9)!important;padding:26px 26px 20px!important;border-radius:16px;box-shadow:0 18px 40px rgba(40,25,12,.18)!important}.hero-box>p{font-size:16.5px}}
+@media(min-width:601px) and (max-width:1199px){.slide::after{background:linear-gradient(90deg,#f6efe6 0%,rgba(246,239,230,.95) 40%,rgba(246,239,230,.4) 62%,rgba(246,239,230,0) 80%)}.hero-box>p{font-size:16.5px}}
 
-/* Mobile: eyebrow, heading, intro, building, enquiry card, features */
+/* Mobile (mockup): plain header, eyebrow, heading, intro, blended slider, enquiry card, features */
 @media(max-width:600px){
+header{background:#f6efe6!important;border-bottom:0!important;box-shadow:none!important}
+.burger{background:none!important;border:0!important;box-shadow:none!important;font-size:26px!important;color:#2f2116!important}
 .hero{display:flex;flex-direction:column;height:auto!important;min-height:0!important;overflow:visible}
 .hero-copy,.hero-copy .wrap,.hero-box{display:contents}
-.heyebrow{order:1;margin:28px 20px 0;font-size:12px;letter-spacing:.38em}
-.hero h1{order:2;margin:14px 20px 0;font-size:40px}
-.hero-box>p{order:3;margin:12px 20px 8px;font-size:16.5px}
-.hero .slides{order:4;height:auto!important;aspect-ratio:825/485;min-height:0!important;-webkit-mask-image:linear-gradient(#0000,#000 14%);mask-image:linear-gradient(#0000,#000 14%)}
-.hero .form{order:5;position:relative;z-index:2;margin:-26px 16px 0;max-width:none!important}
-.hfeat{order:6;margin:22px 12px 28px;max-width:none}
+.heyebrow{order:1;margin:26px 28px 0;font-size:11px;letter-spacing:.4em;gap:14px}
+.heyebrow::after{width:56px}
+.hero h1{order:2;margin:12px 28px 0;font-size:34px;line-height:1.1}
+.hero-box>p{order:3;margin:10px 28px 6px;font-size:15px;line-height:1.5}
+.hmedia{order:4;position:relative;inset:auto}
+.hero .slides{height:auto!important;aspect-ratio:825/485;min-height:0!important}
+.slide::after,.slide.facade::after{background:linear-gradient(180deg,#f6efe6 0%,rgba(246,239,230,0) 18%,rgba(246,239,230,0) 80%,#f6efe6 100%)}
+.hero .arrow{display:flex!important;align-items:center;justify-content:center;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:34px;height:34px;font-size:18px;background:rgba(44,33,26,.45)}
+.hero .prev{left:10px!important;right:auto!important}.hero .next{right:10px!important;left:auto!important}
+.hero .dots{display:flex!important;top:auto!important;bottom:40px!important;left:50%!important;transform:translateX(-50%)!important}
+.hero .form{order:5;position:relative;z-index:2;margin:-26px 18px 0;max-width:none!important}
+.ftitle{font-size:20px}
+.hfeat{order:6;margin:20px 14px 26px;max-width:none}
+.hfeat li{font-size:12px}
+.hfeat svg{width:24px;height:24px}
 }
