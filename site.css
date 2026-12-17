@@ -347,3 +347,5 @@ details>summary{padding-block:2px}
 .ok a{color:inherit;font-weight:600;text-decoration:underline}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 button[disabled]{opacity:.7;cursor:progress}
+/* Keep hero arrows clear of the floating chat button on desktop/tablet */
+@media (min-width:601px){.hero .next{right:100px}.hero .prev{right:154px}}
