@@ -165,8 +165,10 @@ $('refresh').onclick = () => load(false);
 $('csv').onclick = () => {
   const cols = ['time', 'name', 'phone', 'email', 'source', 'interest', 'message', 'status', 'notes'];
   const csv = [cols.join(',')].concat(filtered().map(l => cols.map(c => '"' + String(l[c] == null ? '' : l[c]).replace(/"/g, '""') + '"').join(','))).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+  const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+  const a = document.createElement('a'); a.href = url;
   a.download = 'nakshatra-leads-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
 };
 function signOut() { key = ''; sessionStorage.removeItem('nh_key'); $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; }
 $('out').onclick = signOut;
